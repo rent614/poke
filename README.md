@@ -22,8 +22,8 @@ Showdown 側の Reg M-D バリデータ（`config/formats.ts`）で実際に合�
 |---|---|---|
 | **Phase 1** | Showdown CLI シミュレータ連携 + Heuristic / Belief AI + ベンチマーク | `poke_md.showdown.bridge`, `poke_md.agents`, `poke_md.eval.runner` |
 | **Phase 2** | 進化的 Teambuilder + SP 配分最適化 | `poke_md.eval.teambuilder` |
-| **Phase 3** | Offline RL / 模倣学習 + PFSP（Prioritized Fictitious Self-Play）+ Team Preview（選出）NN | `poke_md` の `rl` extra（`torch`, `gymnasium`, `poke-env`） |
-| **Phase 4** | PSRO による構築と方策の共進化 + ランクマッチ用アドバイザー | — |
+| **Phase 3** | Offline RL / 模倣学習 + PFSP（Prioritized Fictitious Self-Play）+ Team Preview（選出）NN | `poke_md.rl`（`rl` extra: `torch`, `gymnasium`, `poke-env`） |
+| **Phase 4** | PSRO による構築と方策の共進化 + ランクマッチ用アドバイザー | `poke_md.eval.psro`, `poke_md.advisor.ranked_advisor` |
 
 ## ディレクトリ構成
 
@@ -33,20 +33,47 @@ poke/
 │   ├── config.py           # ProjectConfig（Colab / ローカルのパスと format ID 検出）
 │   ├── mechanics/team.py   # load_meta_pool, save_team_paste
 │   ├── showdown/bridge.py  # ShowdownBridge（validate_team / run_battle）
-│   ├── agents/             # RandomAgent, HeuristicAgent
-│   └── eval/               # runner（勝率評価）, teambuilder（進化的探索）
+│   ├── agents/             # RandomAgent, HeuristicAgent, OpponentBeliefTracker
+│   ├── eval/
+│   │   ├── runner.py       # evaluate_matchup / evaluate_pool_matrix（勝率評価）
+│   │   ├── teambuilder.py  # EvolutionaryTeamBuilder（進化的探索 + SP 配分）
+│   │   └── psro.py         # PSROCoEvolver（構築 × 方策の共進化）        [Phase 4]
+│   ├── rl/                 # 強化学習                                     [Phase 3]
+│   │   ├── encoder.py        # StateEncoder（観測ベクトル・行動空間）
+│   │   ├── replay_dataset.py # 自己対戦 / 公開リプレイからのデータセット作成
+│   │   ├── models.py         # TeamPreviewNet, BattlePolicyValueNet
+│   │   ├── trainer.py        # OfflineRLTrainer（BC / AWAC）, PFSPTrainer
+│   │   └── nn_agent.py       # NeuralBattleAgent（方策 + 1 手読み再ランク）
+│   └── advisor/
+│       └── ranked_advisor.py # RankedMatchAdvisor（選出・行動推奨）        [Phase 4]
 ├── data/reg_md_meta_pool.json   # 候補セットとベンチマーク構築
 ├── scripts/setup_showdown.sh    # Showdown の clone + build
-├── notebooks/                   # Colab Pro 用ノートブック
+├── notebooks/
+│   ├── 01_colab_setup_and_benchmark.ipynb
+│   ├── 02_colab_team_optimizer.ipynb
+│   ├── 03_colab_rl_training.ipynb
+│   └── 04_colab_psro_and_advisor.ipynb
 └── tests/
 ```
 
+## Private リポジトリの準備（Colab Secrets）
+
+`rent614/poke` は Private リポジトリです。Colab から clone するには GitHub の Personal Access Token を Colab Secrets に登録します。
+
+1. GitHub → Settings → Developer settings → Personal access tokens で、`rent614/poke` の **Contents: Read** 権限（classic なら `repo`）を持つトークンを発行
+2. Colab の左メニュー「🔑 シークレット」で名前 `GITHUB_TOKEN`、値にトークンを登録し、「ノートブックからのアクセス」をオン
+3. 各ノートブックの「2. リポジトリの取得」セルが `userdata.get("GITHUB_TOKEN")` で自動的に認証付き URL を使います（ログ上ではトークンは `***` に伏せられます）
+
 ## Colab Pro クイックスタート
 
-ノートブックを Colab で開いて上から順に実行するのが最短です。
+ノートブックを Colab で開いて上から順に実行するのが最短です。成果物はすべて `DRIVE_ROOT`（既定 `/content/drive/MyDrive/poke_md`）に保存されます。
 
-1. `notebooks/01_colab_setup_and_benchmark.ipynb` — 環境構築、format ID 検出、メタプールの検証、ベンチマーク
-2. `notebooks/02_colab_team_optimizer.ipynb` — 進化的 Teambuilder（Drive にチェックポイント保存・再開可能）
+| ノートブック | 内容 | 推奨ランタイム |
+|---|---|---|
+| `01_colab_setup_and_benchmark.ipynb` | 環境構築、format ID 検出、メタプールの検証、ベンチマーク | CPU（ハイメモリ） |
+| `02_colab_team_optimizer.ipynb` | 進化的 Teambuilder + SP 配分（Drive にチェックポイント保存・再開可能） | CPU（ハイメモリ） |
+| `03_colab_rl_training.ipynb` | 自己対戦 / 公開リプレイ収集 → オフライン RL → PFSP → 評価 | **GPU（L4 / A100）** |
+| `04_colab_psro_and_advisor.ipynb` | PSRO 共進化（ナッシュメタ・カウンター構築）+ ランクマッチアドバイザー | CPU（ハイメモリ） |
 
 手動で行う場合は、Colab のセルに次を貼り付けます。
 
@@ -59,7 +86,8 @@ drive.mount("/content/drive")
 %%bash
 set -e
 cd /content
-[ -d poke ] || git clone https://github.com/rent614/poke.git poke
+# Private リポジトリ: GITHUB_TOKEN を環境変数に入れておく
+[ -d poke ] || git clone "https://${GITHUB_TOKEN}@github.com/rent614/poke.git" poke
 cd poke && git pull --ff-only || true
 pip install -q -e .
 bash scripts/setup_showdown.sh          # Node.js 20+ が無ければ NodeSource から自動インストール
@@ -89,10 +117,75 @@ print(stats.p1_winrate, stats.avg_turns)
 
 `benchmark_teams` の要素がそのまま `evaluate_matchup` に渡せない形式の場合は、ノートブック内の `as_paste()` ヘルパーのように Showdown のチームペースト文字列へ変換してください。
 
+## Phase 3: 強化学習（`poke_md.rl`）
+
+`notebooks/03_colab_rl_training.ipynb` の流れです。
+
+1. **データ収集** — `collect_selfplay_dataset(bridge, teams, agent_factory, encoder, n_games, num_workers, seed, output_dir)` で
+   `HeuristicAgent` の自己対戦軌跡（選出サンプルとターンごとのサンプル）を JSONL に保存。
+   任意で `download_public_replays(format_id, output_dir)` + `parse_public_replay_log(log_text, encoder)` により Showdown の公開リプレイも取り込み
+2. **オフライン学習** — `OfflineRLTrainer(preview_model, battle_model)` の `train_preview()` / `train_battle()` で
+   `TeamPreviewNet`（6→3 選出）と `BattlePolicyValueNet`（方策 + 価値）を勝敗重み付き BC / AWAC で学習
+3. **PFSP** — `PFSPTrainer(...).run(iterations, games_per_iter, checkpoint_dir)` で Heuristic と過去チェックポイントを相手に自己対戦 RL
+4. **評価** — `NeuralBattleAgent(preview_model, battle_model, search_rerank=True)` を `evaluate_matchup` で Heuristic / Random と対戦
+
+```python
+from poke_md.rl.models import TeamPreviewNet, BattlePolicyValueNet
+from poke_md.rl.nn_agent import NeuralBattleAgent
+
+agent = NeuralBattleAgent(
+    preview_model=TeamPreviewNet.load("final/preview.pt", map_location="cpu"),
+    battle_model=BattlePolicyValueNet.load("final/battle.pt", map_location="cpu"),
+    meta_sets=meta_sets, temperature=0.1, search_rerank=True,
+)
+```
+
+学習済みモデルは `DRIVE_ROOT/runs/rl/<RL_RUN_NAME>/final/` に保存され、04 ノートブックが読み込みます。
+
+## Phase 4: PSRO 共進化とランクマッチアドバイザー
+
+### PSRO（`poke_md.eval.psro`）
+
+`PSROCoEvolver` はメタ構築間の勝率行列からナッシュ均衡の混合比を求め、その混合メタに勝つカウンター構築を進化的に探索してメタへ追加します。
+
+```python
+from poke_md.eval.psro import PSROCoEvolver
+
+psro = PSROCoEvolver(bridge, candidate_sets, initial_meta_teams=benchmark_teams,
+                     agent_factory=agent_factory, population_size=10, games_per_benchmark=4)
+result = psro.step(generations=3, checkpoint_dir="psro_ckpt")
+result["nash_weights"], result["winrate_matrix"], result["best_counter_team"], result["best_counter_winrate"]
+```
+
+### ランクマッチアドバイザー（`poke_md.advisor.ranked_advisor`）
+
+```python
+from poke_md.advisor.ranked_advisor import RankedMatchAdvisor, format_preview_report, format_turn_report
+
+advisor = RankedMatchAdvisor(my_team, meta_sets=meta_sets, neural_agent=None)  # 学習済みなら NeuralBattleAgent を渡す
+
+# 6→3 選出: 相手の 6 匹から Top 5 の選出と理由
+print(format_preview_report(advisor.recommend_team_preview(opponent_species, top_k=5)))
+
+# ターンごとの推奨: 相手の型推定（Belief）と Top 3 行動
+belief, recs = advisor.recommend_turn(
+    own_active="Garchomp", own_hp_frac=1.0, opp_active="Dragonite", opp_hp_frac=1.0,
+    own_bench=["Gholdengo", "Rotom-Wash"], opp_revealed_moves=["Extreme Speed"],
+    opp_revealed_item="", opp_revealed_ability="", can_mega=False, turn=1, top_k=3,
+)
+print(format_turn_report(belief, recs))
+```
+
+CLI からも実行できます（引数は `--help` を参照）。
+
+```bash
+python -m poke_md.advisor.ranked_advisor --help
+```
+
 ## ローカル開発
 
 ```bash
-git clone https://github.com/rent614/poke.git poke && cd poke
+git clone https://github.com/rent614/poke.git poke && cd poke   # Private: gh auth login か SSH で認証
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
@@ -105,7 +198,7 @@ SHOWDOWN_UPDATE=1 bash scripts/setup_showdown.sh
 python3 -m unittest discover -s tests
 ```
 
-強化学習系（Phase 3 以降）の依存は extra で入れます。
+強化学習系（Phase 3 以降、`poke_md.rl` と 03 / 04 ノートブック）の依存は extra で入れます。
 
 ```bash
 pip install -e ".[rl]"
