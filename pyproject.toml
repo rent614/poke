@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "poke-md"
+version = "0.1.0"
+description = "Pokemon Champions Regulation M-D Singles AI (battle + team optimization) for Google Colab Pro"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+rl = [
+    "torch>=2.2",
+    "gymnasium>=0.29",
+    "poke-env>=0.8",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

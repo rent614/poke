@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local Showdown checkout & runtime artifacts
+third_party/pokemon-showdown/
+runs/
+checkpoints/
+replays/
+*.sqlite
+*.db
+*.pt
+*.ckpt
+
+# Notebooks / OS
+.ipynb_checkpoints/
+.DS_Store

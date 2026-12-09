@@ -1,0 +1,2291 @@
+{
+  "metadata": {
+    "format": "Pokemon Champions Regulation M-D Singles",
+    "showdown_format_id_hint": "gen9championsbssregmd",
+    "rules": {
+      "team_size": 6,
+      "bring": 3,
+      "level": 50,
+      "mega_evolutions_per_battle": 1,
+      "species_clause": true,
+      "item_clause": true,
+      "max_sp_per_stat": 32,
+      "max_total_sp": 66
+    },
+    "sp_to_ev": "ev = 0 if sp == 0 else min(252, 4 + 8 * (sp - 1))",
+    "needs_showdown_validation": true,
+    "notes": "Starter meta pool. Species/move/item/ability legality in Champions is verified by Pokemon Showdown's team validator; sets that fail should be pruned or edited. Mega stones listed here (e.g. Heatranite, Golisopodite) assume the Champions Mega roster.",
+    "version": 1
+  },
+  "candidate_sets": [
+    {
+      "set_id": "heatran-av",
+      "species": "Heatran",
+      "item": "Assault Vest",
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Magma Storm",
+        "Earth Power",
+        "Flash Cannon",
+        "Dragon Pulse"
+      ],
+      "sp": {
+        "hp": 32,
+        "spa": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Fire",
+        "Steel"
+      ],
+      "base_stats": {
+        "hp": 91,
+        "atk": 90,
+        "def": 106,
+        "spa": 130,
+        "spd": 106,
+        "spe": 77
+      },
+      "role_tags": [
+        "special_attacker",
+        "bulky",
+        "pivot_check"
+      ]
+    },
+    {
+      "set_id": "heatran-balloon",
+      "species": "Heatran",
+      "item": "Air Balloon",
+      "ability": "Flash Fire",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Magma Storm",
+        "Earth Power",
+        "Stealth Rock",
+        "Taunt"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Fire",
+        "Steel"
+      ],
+      "base_stats": {
+        "hp": 91,
+        "atk": 90,
+        "def": 106,
+        "spa": 130,
+        "spd": 106,
+        "spe": 77
+      },
+      "role_tags": [
+        "special_attacker",
+        "hazard_setter",
+        "lead"
+      ]
+    },
+    {
+      "set_id": "heatran-mega",
+      "species": "Heatran",
+      "item": "Heatranite",
+      "ability": "Flash Fire",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Magma Storm",
+        "Earth Power",
+        "Flash Cannon",
+        "Protect"
+      ],
+      "sp": {
+        "hp": 32,
+        "spa": 32,
+        "spe": 2
+      },
+      "ivs": {},
+      "types": [
+        "Fire",
+        "Steel"
+      ],
+      "base_stats": {
+        "hp": 91,
+        "atk": 90,
+        "def": 106,
+        "spa": 130,
+        "spd": 106,
+        "spe": 77
+      },
+      "role_tags": [
+        "mega",
+        "special_attacker",
+        "wallbreaker"
+      ]
+    },
+    {
+      "set_id": "latios-mega",
+      "species": "Latios",
+      "item": "Latiosite",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Draco Meteor",
+        "Psyshock",
+        "Calm Mind",
+        "Recover"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Dragon",
+        "Psychic"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 90,
+        "def": 80,
+        "spa": 130,
+        "spd": 110,
+        "spe": 110
+      },
+      "role_tags": [
+        "mega",
+        "special_attacker",
+        "setup"
+      ]
+    },
+    {
+      "set_id": "latios-specs",
+      "species": "Latios",
+      "item": "Choice Specs",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Draco Meteor",
+        "Luster Purge",
+        "Ice Beam",
+        "Trick"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Dragon",
+        "Psychic"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 90,
+        "def": 80,
+        "spa": 130,
+        "spd": 110,
+        "spe": 110
+      },
+      "role_tags": [
+        "special_attacker",
+        "wallbreaker",
+        "choice"
+      ]
+    },
+    {
+      "set_id": "latias-mega",
+      "species": "Latias",
+      "item": "Latiasite",
+      "ability": "Levitate",
+      "nature": "Bold",
+      "level": 50,
+      "moves": [
+        "Calm Mind",
+        "Recover",
+        "Dragon Pulse",
+        "Stored Power"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 32,
+        "spe": 2
+      },
+      "ivs": {},
+      "types": [
+        "Dragon",
+        "Psychic"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 80,
+        "def": 90,
+        "spa": 110,
+        "spd": 130,
+        "spe": 110
+      },
+      "role_tags": [
+        "mega",
+        "setup",
+        "bulky"
+      ]
+    },
+    {
+      "set_id": "latias-leftovers",
+      "species": "Latias",
+      "item": "Leftovers",
+      "ability": "Levitate",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Calm Mind",
+        "Recover",
+        "Mist Ball",
+        "Dragon Pulse"
+      ],
+      "sp": {
+        "hp": 32,
+        "spd": 2,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Dragon",
+        "Psychic"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 80,
+        "def": 90,
+        "spa": 110,
+        "spd": 130,
+        "spe": 110
+      },
+      "role_tags": [
+        "setup",
+        "bulky",
+        "special_attacker"
+      ]
+    },
+    {
+      "set_id": "archaludon-powerherb",
+      "species": "Archaludon",
+      "item": "Power Herb",
+      "ability": "Sturdy",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Electro Shot",
+        "Draco Meteor",
+        "Flash Cannon",
+        "Body Press"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "base_stats": {
+        "hp": 90,
+        "atk": 105,
+        "def": 130,
+        "spa": 125,
+        "spd": 65,
+        "spe": 85
+      },
+      "role_tags": [
+        "special_attacker",
+        "wallbreaker",
+        "lead"
+      ]
+    },
+    {
+      "set_id": "archaludon-av",
+      "species": "Archaludon",
+      "item": "Assault Vest",
+      "ability": "Stamina",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Flash Cannon",
+        "Draco Meteor",
+        "Thunderbolt",
+        "Dragon Tail"
+      ],
+      "sp": {
+        "hp": 32,
+        "spa": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "base_stats": {
+        "hp": 90,
+        "atk": 105,
+        "def": 130,
+        "spa": 125,
+        "spd": 65,
+        "spe": 85
+      },
+      "role_tags": [
+        "special_attacker",
+        "bulky"
+      ]
+    },
+    {
+      "set_id": "archaludon-leftovers",
+      "species": "Archaludon",
+      "item": "Leftovers",
+      "ability": "Stamina",
+      "nature": "Bold",
+      "level": 50,
+      "moves": [
+        "Iron Defense",
+        "Body Press",
+        "Dragon Tail",
+        "Thunder Wave"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Steel",
+        "Dragon"
+      ],
+      "base_stats": {
+        "hp": 90,
+        "atk": 105,
+        "def": 130,
+        "spa": 125,
+        "spd": 65,
+        "spe": 85
+      },
+      "role_tags": [
+        "physical_wall",
+        "setup"
+      ]
+    },
+    {
+      "set_id": "garchomp-sash",
+      "species": "Garchomp",
+      "item": "Focus Sash",
+      "ability": "Rough Skin",
+      "nature": "Jolly",
+      "level": 50,
+      "moves": [
+        "Earthquake",
+        "Scale Shot",
+        "Stealth Rock",
+        "Swords Dance"
+      ],
+      "sp": {
+        "atk": 32,
+        "spd": 2,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Dragon",
+        "Ground"
+      ],
+      "base_stats": {
+        "hp": 108,
+        "atk": 130,
+        "def": 95,
+        "spa": 80,
+        "spd": 85,
+        "spe": 102
+      },
+      "role_tags": [
+        "physical_attacker",
+        "lead",
+        "hazard_setter"
+      ]
+    },
+    {
+      "set_id": "garchomp-scarf",
+      "species": "Garchomp",
+      "item": "Choice Scarf",
+      "ability": "Rough Skin",
+      "nature": "Jolly",
+      "level": 50,
+      "moves": [
+        "Earthquake",
+        "Outrage",
+        "Stone Edge",
+        "Poison Jab"
+      ],
+      "sp": {
+        "atk": 32,
+        "spd": 2,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Dragon",
+        "Ground"
+      ],
+      "base_stats": {
+        "hp": 108,
+        "atk": 130,
+        "def": 95,
+        "spa": 80,
+        "spd": 85,
+        "spe": 102
+      },
+      "role_tags": [
+        "physical_attacker",
+        "revenge_killer",
+        "choice"
+      ]
+    },
+    {
+      "set_id": "garchomp-helmet",
+      "species": "Garchomp",
+      "item": "Rocky Helmet",
+      "ability": "Rough Skin",
+      "nature": "Impish",
+      "level": 50,
+      "moves": [
+        "Earthquake",
+        "Dragon Tail",
+        "Stealth Rock",
+        "Spikes"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 32,
+        "spe": 2
+      },
+      "ivs": {},
+      "types": [
+        "Dragon",
+        "Ground"
+      ],
+      "base_stats": {
+        "hp": 108,
+        "atk": 130,
+        "def": 95,
+        "spa": 80,
+        "spd": 85,
+        "spe": 102
+      },
+      "role_tags": [
+        "physical_wall",
+        "hazard_setter"
+      ]
+    },
+    {
+      "set_id": "hippowdon-sitrus",
+      "species": "Hippowdon",
+      "item": "Sitrus Berry",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "level": 50,
+      "moves": [
+        "Earthquake",
+        "Slack Off",
+        "Stealth Rock",
+        "Whirlwind"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Ground"
+      ],
+      "base_stats": {
+        "hp": 108,
+        "atk": 112,
+        "def": 118,
+        "spa": 68,
+        "spd": 72,
+        "spe": 47
+      },
+      "role_tags": [
+        "physical_wall",
+        "hazard_setter",
+        "weather"
+      ]
+    },
+    {
+      "set_id": "hippowdon-helmet",
+      "species": "Hippowdon",
+      "item": "Rocky Helmet",
+      "ability": "Sand Stream",
+      "nature": "Impish",
+      "level": 50,
+      "moves": [
+        "Earthquake",
+        "Slack Off",
+        "Yawn",
+        "Stealth Rock"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Ground"
+      ],
+      "base_stats": {
+        "hp": 108,
+        "atk": 112,
+        "def": 118,
+        "spa": 68,
+        "spd": 72,
+        "spe": 47
+      },
+      "role_tags": [
+        "physical_wall",
+        "hazard_setter",
+        "weather"
+      ]
+    },
+    {
+      "set_id": "mawile-mega",
+      "species": "Mawile",
+      "item": "Mawilite",
+      "ability": "Intimidate",
+      "nature": "Adamant",
+      "level": 50,
+      "moves": [
+        "Play Rough",
+        "Iron Head",
+        "Sucker Punch",
+        "Swords Dance"
+      ],
+      "sp": {
+        "hp": 32,
+        "atk": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Steel",
+        "Fairy"
+      ],
+      "base_stats": {
+        "hp": 50,
+        "atk": 85,
+        "def": 85,
+        "spa": 55,
+        "spd": 55,
+        "spe": 50
+      },
+      "role_tags": [
+        "mega",
+        "physical_attacker",
+        "priority"
+      ]
+    },
+    {
+      "set_id": "primarina-specs",
+      "species": "Primarina",
+      "item": "Choice Specs",
+      "ability": "Liquid Voice",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Hyper Voice",
+        "Moonblast",
+        "Psychic",
+        "Energy Ball"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 74,
+        "def": 74,
+        "spa": 126,
+        "spd": 116,
+        "spe": 60
+      },
+      "role_tags": [
+        "special_attacker",
+        "wallbreaker",
+        "choice"
+      ]
+    },
+    {
+      "set_id": "primarina-throatspray",
+      "species": "Primarina",
+      "item": "Throat Spray",
+      "ability": "Liquid Voice",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Hyper Voice",
+        "Moonblast",
+        "Draining Kiss",
+        "Calm Mind"
+      ],
+      "sp": {
+        "hp": 32,
+        "spa": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 74,
+        "def": 74,
+        "spa": 126,
+        "spd": 116,
+        "spe": 60
+      },
+      "role_tags": [
+        "special_attacker",
+        "setup"
+      ]
+    },
+    {
+      "set_id": "primarina-av",
+      "species": "Primarina",
+      "item": "Assault Vest",
+      "ability": "Torrent",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Surf",
+        "Moonblast",
+        "Ice Beam",
+        "Flip Turn"
+      ],
+      "sp": {
+        "hp": 32,
+        "spa": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Water",
+        "Fairy"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 74,
+        "def": 74,
+        "spa": 126,
+        "spd": 116,
+        "spe": 60
+      },
+      "role_tags": [
+        "special_attacker",
+        "bulky",
+        "pivot"
+      ]
+    },
+    {
+      "set_id": "dondozo-leftovers",
+      "species": "Dondozo",
+      "item": "Leftovers",
+      "ability": "Unaware",
+      "nature": "Impish",
+      "level": 50,
+      "moves": [
+        "Wave Crash",
+        "Body Press",
+        "Rest",
+        "Sleep Talk"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Water"
+      ],
+      "base_stats": {
+        "hp": 150,
+        "atk": 100,
+        "def": 115,
+        "spa": 65,
+        "spd": 65,
+        "spe": 35
+      },
+      "role_tags": [
+        "physical_wall",
+        "unaware",
+        "bulky"
+      ]
+    },
+    {
+      "set_id": "greninja-lifeorb",
+      "species": "Greninja",
+      "item": "Life Orb",
+      "ability": "Protean",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Hydro Pump",
+        "Dark Pulse",
+        "Ice Beam",
+        "Grass Knot"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "base_stats": {
+        "hp": 72,
+        "atk": 95,
+        "def": 67,
+        "spa": 103,
+        "spd": 71,
+        "spe": 122
+      },
+      "role_tags": [
+        "special_attacker",
+        "fast",
+        "wallbreaker"
+      ]
+    },
+    {
+      "set_id": "greninja-scarf",
+      "species": "Greninja",
+      "item": "Choice Scarf",
+      "ability": "Protean",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Hydro Pump",
+        "Dark Pulse",
+        "Ice Beam",
+        "U-turn"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Water",
+        "Dark"
+      ],
+      "base_stats": {
+        "hp": 72,
+        "atk": 95,
+        "def": 67,
+        "spa": 103,
+        "spd": 71,
+        "spe": 122
+      },
+      "role_tags": [
+        "special_attacker",
+        "revenge_killer",
+        "choice"
+      ]
+    },
+    {
+      "set_id": "regieleki-sash",
+      "species": "Regieleki",
+      "item": "Focus Sash",
+      "ability": "Transistor",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Thunderbolt",
+        "Volt Switch",
+        "Rapid Spin",
+        "Explosion"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Electric"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 50,
+        "spa": 100,
+        "spd": 50,
+        "spe": 200
+      },
+      "role_tags": [
+        "special_attacker",
+        "lead",
+        "pivot",
+        "fast"
+      ]
+    },
+    {
+      "set_id": "regieleki-specs",
+      "species": "Regieleki",
+      "item": "Choice Specs",
+      "ability": "Transistor",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Thunderbolt",
+        "Volt Switch",
+        "Thunder",
+        "Electroweb"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Electric"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 50,
+        "spa": 100,
+        "spd": 50,
+        "spe": 200
+      },
+      "role_tags": [
+        "special_attacker",
+        "wallbreaker",
+        "choice",
+        "fast"
+      ]
+    },
+    {
+      "set_id": "regieleki-boots",
+      "species": "Regieleki",
+      "item": "Heavy-Duty Boots",
+      "ability": "Transistor",
+      "nature": "Timid",
+      "level": 50,
+      "moves": [
+        "Thunderbolt",
+        "Volt Switch",
+        "Rapid Spin",
+        "Thunder Wave"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Electric"
+      ],
+      "base_stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 50,
+        "spa": 100,
+        "spd": 50,
+        "spe": 200
+      },
+      "role_tags": [
+        "special_attacker",
+        "pivot",
+        "fast"
+      ]
+    },
+    {
+      "set_id": "regidrago-scarf",
+      "species": "Regidrago",
+      "item": "Choice Scarf",
+      "ability": "Dragon's Maw",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Dragon Energy",
+        "Draco Meteor",
+        "Dragon Pulse",
+        "Hyper Beam"
+      ],
+      "sp": {
+        "hp": 2,
+        "spa": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Dragon"
+      ],
+      "base_stats": {
+        "hp": 200,
+        "atk": 100,
+        "def": 50,
+        "spa": 100,
+        "spd": 50,
+        "spe": 80
+      },
+      "role_tags": [
+        "special_attacker",
+        "wallbreaker",
+        "choice"
+      ]
+    },
+    {
+      "set_id": "regidrago-fang",
+      "species": "Regidrago",
+      "item": "Dragon Fang",
+      "ability": "Dragon's Maw",
+      "nature": "Adamant",
+      "level": 50,
+      "moves": [
+        "Dragon Dance",
+        "Outrage",
+        "Earthquake",
+        "Fire Fang"
+      ],
+      "sp": {
+        "hp": 2,
+        "atk": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Dragon"
+      ],
+      "base_stats": {
+        "hp": 200,
+        "atk": 100,
+        "def": 50,
+        "spa": 100,
+        "spd": 50,
+        "spe": 80
+      },
+      "role_tags": [
+        "physical_attacker",
+        "setup"
+      ]
+    },
+    {
+      "set_id": "golisopod-mega",
+      "species": "Golisopod",
+      "item": "Golisopodite",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "level": 50,
+      "moves": [
+        "First Impression",
+        "Liquidation",
+        "Leech Life",
+        "Knock Off"
+      ],
+      "sp": {
+        "hp": 32,
+        "atk": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Bug",
+        "Water"
+      ],
+      "base_stats": {
+        "hp": 75,
+        "atk": 125,
+        "def": 140,
+        "spa": 60,
+        "spd": 90,
+        "spe": 40
+      },
+      "role_tags": [
+        "mega",
+        "physical_attacker",
+        "priority"
+      ]
+    },
+    {
+      "set_id": "golisopod-band",
+      "species": "Golisopod",
+      "item": "Choice Band",
+      "ability": "Emergency Exit",
+      "nature": "Adamant",
+      "level": 50,
+      "moves": [
+        "First Impression",
+        "Liquidation",
+        "Aqua Jet",
+        "Knock Off"
+      ],
+      "sp": {
+        "hp": 32,
+        "atk": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Bug",
+        "Water"
+      ],
+      "base_stats": {
+        "hp": 75,
+        "atk": 125,
+        "def": 140,
+        "spa": 60,
+        "spd": 90,
+        "spe": 40
+      },
+      "role_tags": [
+        "physical_attacker",
+        "priority",
+        "choice"
+      ]
+    },
+    {
+      "set_id": "dragonite-band",
+      "species": "Dragonite",
+      "item": "Choice Band",
+      "ability": "Multiscale",
+      "nature": "Adamant",
+      "level": 50,
+      "moves": [
+        "Extreme Speed",
+        "Outrage",
+        "Earthquake",
+        "Fire Punch"
+      ],
+      "sp": {
+        "hp": 32,
+        "atk": 32,
+        "spe": 2
+      },
+      "ivs": {},
+      "types": [
+        "Dragon",
+        "Flying"
+      ],
+      "base_stats": {
+        "hp": 91,
+        "atk": 134,
+        "def": 95,
+        "spa": 100,
+        "spd": 100,
+        "spe": 80
+      },
+      "role_tags": [
+        "physical_attacker",
+        "priority",
+        "choice"
+      ]
+    },
+    {
+      "set_id": "kingambit-blackglasses",
+      "species": "Kingambit",
+      "item": "Black Glasses",
+      "ability": "Supreme Overlord",
+      "nature": "Adamant",
+      "level": 50,
+      "moves": [
+        "Kowtow Cleave",
+        "Sucker Punch",
+        "Iron Head",
+        "Swords Dance"
+      ],
+      "sp": {
+        "hp": 32,
+        "atk": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Dark",
+        "Steel"
+      ],
+      "base_stats": {
+        "hp": 100,
+        "atk": 135,
+        "def": 120,
+        "spa": 60,
+        "spd": 85,
+        "spe": 50
+      },
+      "role_tags": [
+        "physical_attacker",
+        "priority",
+        "late_game"
+      ]
+    },
+    {
+      "set_id": "gholdengo-shuca",
+      "species": "Gholdengo",
+      "item": "Shuca Berry",
+      "ability": "Good as Gold",
+      "nature": "Modest",
+      "level": 50,
+      "moves": [
+        "Make It Rain",
+        "Shadow Ball",
+        "Nasty Plot",
+        "Recover"
+      ],
+      "sp": {
+        "hp": 32,
+        "spa": 32,
+        "spe": 2
+      },
+      "ivs": {},
+      "types": [
+        "Steel",
+        "Ghost"
+      ],
+      "base_stats": {
+        "hp": 87,
+        "atk": 60,
+        "def": 95,
+        "spa": 133,
+        "spd": 91,
+        "spe": 84
+      },
+      "role_tags": [
+        "special_attacker",
+        "setup",
+        "spinblocker"
+      ]
+    },
+    {
+      "set_id": "rillaboom-band",
+      "species": "Rillaboom",
+      "item": "Choice Band",
+      "ability": "Grassy Surge",
+      "nature": "Adamant",
+      "level": 50,
+      "moves": [
+        "Grassy Glide",
+        "Wood Hammer",
+        "U-turn",
+        "Knock Off"
+      ],
+      "sp": {
+        "hp": 32,
+        "atk": 32,
+        "spe": 2
+      },
+      "ivs": {},
+      "types": [
+        "Grass"
+      ],
+      "base_stats": {
+        "hp": 100,
+        "atk": 125,
+        "def": 90,
+        "spa": 60,
+        "spd": 70,
+        "spe": 85
+      },
+      "role_tags": [
+        "physical_attacker",
+        "priority",
+        "pivot",
+        "terrain"
+      ]
+    },
+    {
+      "set_id": "incineroar-boots",
+      "species": "Incineroar",
+      "item": "Heavy-Duty Boots",
+      "ability": "Intimidate",
+      "nature": "Careful",
+      "level": 50,
+      "moves": [
+        "Flare Blitz",
+        "Knock Off",
+        "Parting Shot",
+        "Will-O-Wisp"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 2,
+        "spd": 32
+      },
+      "ivs": {},
+      "types": [
+        "Fire",
+        "Dark"
+      ],
+      "base_stats": {
+        "hp": 95,
+        "atk": 115,
+        "def": 90,
+        "spa": 80,
+        "spd": 90,
+        "spe": 60
+      },
+      "role_tags": [
+        "pivot",
+        "intimidate",
+        "bulky"
+      ]
+    },
+    {
+      "set_id": "rotom-wash-leftovers",
+      "species": "Rotom-Wash",
+      "item": "Leftovers",
+      "ability": "Levitate",
+      "nature": "Bold",
+      "level": 50,
+      "moves": [
+        "Hydro Pump",
+        "Volt Switch",
+        "Will-O-Wisp",
+        "Pain Split"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 32,
+        "spa": 2
+      },
+      "ivs": {},
+      "types": [
+        "Electric",
+        "Water"
+      ],
+      "base_stats": {
+        "hp": 50,
+        "atk": 65,
+        "def": 107,
+        "spa": 105,
+        "spd": 107,
+        "spe": 86
+      },
+      "role_tags": [
+        "pivot",
+        "physical_wall"
+      ]
+    },
+    {
+      "set_id": "corviknight-leftovers",
+      "species": "Corviknight",
+      "item": "Leftovers",
+      "ability": "Pressure",
+      "nature": "Impish",
+      "level": 50,
+      "moves": [
+        "Brave Bird",
+        "Body Press",
+        "Roost",
+        "U-turn"
+      ],
+      "sp": {
+        "hp": 32,
+        "def": 32,
+        "spd": 2
+      },
+      "ivs": {},
+      "types": [
+        "Flying",
+        "Steel"
+      ],
+      "base_stats": {
+        "hp": 98,
+        "atk": 87,
+        "def": 105,
+        "spa": 53,
+        "spd": 85,
+        "spe": 67
+      },
+      "role_tags": [
+        "physical_wall",
+        "pivot",
+        "defogger"
+      ]
+    },
+    {
+      "set_id": "mimikyu-lifeorb",
+      "species": "Mimikyu",
+      "item": "Life Orb",
+      "ability": "Disguise",
+      "nature": "Jolly",
+      "level": 50,
+      "moves": [
+        "Swords Dance",
+        "Play Rough",
+        "Shadow Sneak",
+        "Shadow Claw"
+      ],
+      "sp": {
+        "hp": 2,
+        "atk": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Ghost",
+        "Fairy"
+      ],
+      "base_stats": {
+        "hp": 55,
+        "atk": 90,
+        "def": 80,
+        "spa": 50,
+        "spd": 105,
+        "spe": 96
+      },
+      "role_tags": [
+        "physical_attacker",
+        "setup",
+        "priority"
+      ]
+    }
+  ],
+  "benchmark_teams": [
+    {
+      "name": "Lati Heatran Cycle",
+      "archetype": "balance_cycle",
+      "notes": "Mega Latios + Balloon Heatran core with Rotom-Wash/Garchomp pivots; Kingambit cleans late.",
+      "pokemon": [
+        {
+          "set_id": "latios-mega",
+          "species": "Latios",
+          "item": "Latiosite",
+          "ability": "Levitate",
+          "nature": "Timid",
+          "level": 50,
+          "moves": [
+            "Draco Meteor",
+            "Psyshock",
+            "Calm Mind",
+            "Recover"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Psychic"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 90,
+            "def": 80,
+            "spa": 130,
+            "spd": 110,
+            "spe": 110
+          },
+          "role_tags": [
+            "mega",
+            "special_attacker",
+            "setup"
+          ]
+        },
+        {
+          "set_id": "heatran-balloon",
+          "species": "Heatran",
+          "item": "Air Balloon",
+          "ability": "Flash Fire",
+          "nature": "Timid",
+          "level": 50,
+          "moves": [
+            "Magma Storm",
+            "Earth Power",
+            "Stealth Rock",
+            "Taunt"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Fire",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 91,
+            "atk": 90,
+            "def": 106,
+            "spa": 130,
+            "spd": 106,
+            "spe": 77
+          },
+          "role_tags": [
+            "special_attacker",
+            "hazard_setter",
+            "lead"
+          ]
+        },
+        {
+          "set_id": "rotom-wash-leftovers",
+          "species": "Rotom-Wash",
+          "item": "Leftovers",
+          "ability": "Levitate",
+          "nature": "Bold",
+          "level": 50,
+          "moves": [
+            "Hydro Pump",
+            "Volt Switch",
+            "Will-O-Wisp",
+            "Pain Split"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spa": 2
+          },
+          "ivs": {},
+          "types": [
+            "Electric",
+            "Water"
+          ],
+          "base_stats": {
+            "hp": 50,
+            "atk": 65,
+            "def": 107,
+            "spa": 105,
+            "spd": 107,
+            "spe": 86
+          },
+          "role_tags": [
+            "pivot",
+            "physical_wall"
+          ]
+        },
+        {
+          "set_id": "garchomp-helmet",
+          "species": "Garchomp",
+          "item": "Rocky Helmet",
+          "ability": "Rough Skin",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Earthquake",
+            "Dragon Tail",
+            "Stealth Rock",
+            "Spikes"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spe": 2
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Ground"
+          ],
+          "base_stats": {
+            "hp": 108,
+            "atk": 130,
+            "def": 95,
+            "spa": 80,
+            "spd": 85,
+            "spe": 102
+          },
+          "role_tags": [
+            "physical_wall",
+            "hazard_setter"
+          ]
+        },
+        {
+          "set_id": "primarina-av",
+          "species": "Primarina",
+          "item": "Assault Vest",
+          "ability": "Torrent",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Surf",
+            "Moonblast",
+            "Ice Beam",
+            "Flip Turn"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Water",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 74,
+            "def": 74,
+            "spa": 126,
+            "spd": 116,
+            "spe": 60
+          },
+          "role_tags": [
+            "special_attacker",
+            "bulky",
+            "pivot"
+          ]
+        },
+        {
+          "set_id": "kingambit-blackglasses",
+          "species": "Kingambit",
+          "item": "Black Glasses",
+          "ability": "Supreme Overlord",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Kowtow Cleave",
+            "Sucker Punch",
+            "Iron Head",
+            "Swords Dance"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Dark",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 100,
+            "atk": 135,
+            "def": 120,
+            "spa": 60,
+            "spd": 85,
+            "spe": 50
+          },
+          "role_tags": [
+            "physical_attacker",
+            "priority",
+            "late_game"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Archaludon Garchomp HO",
+      "archetype": "hyper_offense",
+      "notes": "Sash Garchomp / Power Herb Archaludon leads into fast breakers.",
+      "pokemon": [
+        {
+          "set_id": "archaludon-powerherb",
+          "species": "Archaludon",
+          "item": "Power Herb",
+          "ability": "Sturdy",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Electro Shot",
+            "Draco Meteor",
+            "Flash Cannon",
+            "Body Press"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Steel",
+            "Dragon"
+          ],
+          "base_stats": {
+            "hp": 90,
+            "atk": 105,
+            "def": 130,
+            "spa": 125,
+            "spd": 65,
+            "spe": 85
+          },
+          "role_tags": [
+            "special_attacker",
+            "wallbreaker",
+            "lead"
+          ]
+        },
+        {
+          "set_id": "garchomp-sash",
+          "species": "Garchomp",
+          "item": "Focus Sash",
+          "ability": "Rough Skin",
+          "nature": "Jolly",
+          "level": 50,
+          "moves": [
+            "Earthquake",
+            "Scale Shot",
+            "Stealth Rock",
+            "Swords Dance"
+          ],
+          "sp": {
+            "atk": 32,
+            "spd": 2,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Ground"
+          ],
+          "base_stats": {
+            "hp": 108,
+            "atk": 130,
+            "def": 95,
+            "spa": 80,
+            "spd": 85,
+            "spe": 102
+          },
+          "role_tags": [
+            "physical_attacker",
+            "lead",
+            "hazard_setter"
+          ]
+        },
+        {
+          "set_id": "greninja-lifeorb",
+          "species": "Greninja",
+          "item": "Life Orb",
+          "ability": "Protean",
+          "nature": "Timid",
+          "level": 50,
+          "moves": [
+            "Hydro Pump",
+            "Dark Pulse",
+            "Ice Beam",
+            "Grass Knot"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Water",
+            "Dark"
+          ],
+          "base_stats": {
+            "hp": 72,
+            "atk": 95,
+            "def": 67,
+            "spa": 103,
+            "spd": 71,
+            "spe": 122
+          },
+          "role_tags": [
+            "special_attacker",
+            "fast",
+            "wallbreaker"
+          ]
+        },
+        {
+          "set_id": "regieleki-specs",
+          "species": "Regieleki",
+          "item": "Choice Specs",
+          "ability": "Transistor",
+          "nature": "Timid",
+          "level": 50,
+          "moves": [
+            "Thunderbolt",
+            "Volt Switch",
+            "Thunder",
+            "Electroweb"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Electric"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 100,
+            "def": 50,
+            "spa": 100,
+            "spd": 50,
+            "spe": 200
+          },
+          "role_tags": [
+            "special_attacker",
+            "wallbreaker",
+            "choice",
+            "fast"
+          ]
+        },
+        {
+          "set_id": "dragonite-band",
+          "species": "Dragonite",
+          "item": "Choice Band",
+          "ability": "Multiscale",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Extreme Speed",
+            "Outrage",
+            "Earthquake",
+            "Fire Punch"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spe": 2
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Flying"
+          ],
+          "base_stats": {
+            "hp": 91,
+            "atk": 134,
+            "def": 95,
+            "spa": 100,
+            "spd": 100,
+            "spe": 80
+          },
+          "role_tags": [
+            "physical_attacker",
+            "priority",
+            "choice"
+          ]
+        },
+        {
+          "set_id": "gholdengo-shuca",
+          "species": "Gholdengo",
+          "item": "Shuca Berry",
+          "ability": "Good as Gold",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Make It Rain",
+            "Shadow Ball",
+            "Nasty Plot",
+            "Recover"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spe": 2
+          },
+          "ivs": {},
+          "types": [
+            "Steel",
+            "Ghost"
+          ],
+          "base_stats": {
+            "hp": 87,
+            "atk": 60,
+            "def": 95,
+            "spa": 133,
+            "spd": 91,
+            "spe": 84
+          },
+          "role_tags": [
+            "special_attacker",
+            "setup",
+            "spinblocker"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mawile Hippowdon Balance",
+      "archetype": "balance",
+      "notes": "Mega Mawile wallbreaks behind Hippowdon sand + rocks and Incineroar pivoting.",
+      "pokemon": [
+        {
+          "set_id": "mawile-mega",
+          "species": "Mawile",
+          "item": "Mawilite",
+          "ability": "Intimidate",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Play Rough",
+            "Iron Head",
+            "Sucker Punch",
+            "Swords Dance"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Steel",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 50,
+            "atk": 85,
+            "def": 85,
+            "spa": 55,
+            "spd": 55,
+            "spe": 50
+          },
+          "role_tags": [
+            "mega",
+            "physical_attacker",
+            "priority"
+          ]
+        },
+        {
+          "set_id": "hippowdon-sitrus",
+          "species": "Hippowdon",
+          "item": "Sitrus Berry",
+          "ability": "Sand Stream",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Earthquake",
+            "Slack Off",
+            "Stealth Rock",
+            "Whirlwind"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Ground"
+          ],
+          "base_stats": {
+            "hp": 108,
+            "atk": 112,
+            "def": 118,
+            "spa": 68,
+            "spd": 72,
+            "spe": 47
+          },
+          "role_tags": [
+            "physical_wall",
+            "hazard_setter",
+            "weather"
+          ]
+        },
+        {
+          "set_id": "corviknight-leftovers",
+          "species": "Corviknight",
+          "item": "Leftovers",
+          "ability": "Pressure",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Brave Bird",
+            "Body Press",
+            "Roost",
+            "U-turn"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Flying",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 98,
+            "atk": 87,
+            "def": 105,
+            "spa": 53,
+            "spd": 85,
+            "spe": 67
+          },
+          "role_tags": [
+            "physical_wall",
+            "pivot",
+            "defogger"
+          ]
+        },
+        {
+          "set_id": "primarina-throatspray",
+          "species": "Primarina",
+          "item": "Throat Spray",
+          "ability": "Liquid Voice",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Hyper Voice",
+            "Moonblast",
+            "Draining Kiss",
+            "Calm Mind"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Water",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 74,
+            "def": 74,
+            "spa": 126,
+            "spd": 116,
+            "spe": 60
+          },
+          "role_tags": [
+            "special_attacker",
+            "setup"
+          ]
+        },
+        {
+          "set_id": "incineroar-boots",
+          "species": "Incineroar",
+          "item": "Heavy-Duty Boots",
+          "ability": "Intimidate",
+          "nature": "Careful",
+          "level": 50,
+          "moves": [
+            "Flare Blitz",
+            "Knock Off",
+            "Parting Shot",
+            "Will-O-Wisp"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 2,
+            "spd": 32
+          },
+          "ivs": {},
+          "types": [
+            "Fire",
+            "Dark"
+          ],
+          "base_stats": {
+            "hp": 95,
+            "atk": 115,
+            "def": 90,
+            "spa": 80,
+            "spd": 90,
+            "spe": 60
+          },
+          "role_tags": [
+            "pivot",
+            "intimidate",
+            "bulky"
+          ]
+        },
+        {
+          "set_id": "heatran-av",
+          "species": "Heatran",
+          "item": "Assault Vest",
+          "ability": "Flash Fire",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Magma Storm",
+            "Earth Power",
+            "Flash Cannon",
+            "Dragon Pulse"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Fire",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 91,
+            "atk": 90,
+            "def": 106,
+            "spa": 130,
+            "spd": 106,
+            "spe": 77
+          },
+          "role_tags": [
+            "special_attacker",
+            "bulky",
+            "pivot_check"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dondozo Primarina Bulky Offense",
+      "archetype": "bulky_offense",
+      "notes": "Unaware Dondozo backbone with Specs Primarina and Mega Golisopod pressure.",
+      "pokemon": [
+        {
+          "set_id": "dondozo-leftovers",
+          "species": "Dondozo",
+          "item": "Leftovers",
+          "ability": "Unaware",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Wave Crash",
+            "Body Press",
+            "Rest",
+            "Sleep Talk"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Water"
+          ],
+          "base_stats": {
+            "hp": 150,
+            "atk": 100,
+            "def": 115,
+            "spa": 65,
+            "spd": 65,
+            "spe": 35
+          },
+          "role_tags": [
+            "physical_wall",
+            "unaware",
+            "bulky"
+          ]
+        },
+        {
+          "set_id": "primarina-specs",
+          "species": "Primarina",
+          "item": "Choice Specs",
+          "ability": "Liquid Voice",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Hyper Voice",
+            "Moonblast",
+            "Psychic",
+            "Energy Ball"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Water",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 74,
+            "def": 74,
+            "spa": 126,
+            "spd": 116,
+            "spe": 60
+          },
+          "role_tags": [
+            "special_attacker",
+            "wallbreaker",
+            "choice"
+          ]
+        },
+        {
+          "set_id": "golisopod-mega",
+          "species": "Golisopod",
+          "item": "Golisopodite",
+          "ability": "Emergency Exit",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "First Impression",
+            "Liquidation",
+            "Leech Life",
+            "Knock Off"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Bug",
+            "Water"
+          ],
+          "base_stats": {
+            "hp": 75,
+            "atk": 125,
+            "def": 140,
+            "spa": 60,
+            "spd": 90,
+            "spe": 40
+          },
+          "role_tags": [
+            "mega",
+            "physical_attacker",
+            "priority"
+          ]
+        },
+        {
+          "set_id": "garchomp-scarf",
+          "species": "Garchomp",
+          "item": "Choice Scarf",
+          "ability": "Rough Skin",
+          "nature": "Jolly",
+          "level": 50,
+          "moves": [
+            "Earthquake",
+            "Outrage",
+            "Stone Edge",
+            "Poison Jab"
+          ],
+          "sp": {
+            "atk": 32,
+            "spd": 2,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Ground"
+          ],
+          "base_stats": {
+            "hp": 108,
+            "atk": 130,
+            "def": 95,
+            "spa": 80,
+            "spd": 85,
+            "spe": 102
+          },
+          "role_tags": [
+            "physical_attacker",
+            "revenge_killer",
+            "choice"
+          ]
+        },
+        {
+          "set_id": "mimikyu-lifeorb",
+          "species": "Mimikyu",
+          "item": "Life Orb",
+          "ability": "Disguise",
+          "nature": "Jolly",
+          "level": 50,
+          "moves": [
+            "Swords Dance",
+            "Play Rough",
+            "Shadow Sneak",
+            "Shadow Claw"
+          ],
+          "sp": {
+            "hp": 2,
+            "atk": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Ghost",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 55,
+            "atk": 90,
+            "def": 80,
+            "spa": 50,
+            "spd": 105,
+            "spe": 96
+          },
+          "role_tags": [
+            "physical_attacker",
+            "setup",
+            "priority"
+          ]
+        },
+        {
+          "set_id": "archaludon-av",
+          "species": "Archaludon",
+          "item": "Assault Vest",
+          "ability": "Stamina",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Flash Cannon",
+            "Draco Meteor",
+            "Thunderbolt",
+            "Dragon Tail"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Steel",
+            "Dragon"
+          ],
+          "base_stats": {
+            "hp": 90,
+            "atk": 105,
+            "def": 130,
+            "spa": 125,
+            "spd": 65,
+            "spe": 85
+          },
+          "role_tags": [
+            "special_attacker",
+            "bulky"
+          ]
+        }
+      ]
+    }
+  ]
+}

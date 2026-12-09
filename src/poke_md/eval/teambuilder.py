@@ -1,0 +1,378 @@
+"""Evolutionary teambuilder for Pokemon Champions Regulation M-D Singles."""
+
+from __future__ import annotations
+
+import copy
+import json
+import random
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Optional, Sequence
+
+from poke_md.agents.base import BattleAgent
+from poke_md.agents.heuristic_agent import HeuristicAgent
+from poke_md.eval.runner import MatchupStats, evaluate_matchup
+from poke_md.mechanics.sp import MAX_SP_PER_STAT, MAX_TOTAL_SP, STATS
+from poke_md.mechanics.team import PokemonSet, Team
+from poke_md.showdown.bridge import ShowdownBridge
+from poke_md.showdown.protocol import normalize_id
+
+
+def _base_species_key(species: str) -> str:
+    return normalize_id(species.split("-")[0])
+
+
+@dataclass
+class EvaluatedTeam:
+    """A candidate Regulation M-D team scored against the meta benchmark pool."""
+
+    team: Team
+    winrate: float
+    min_matchup_winrate: float
+    fitness: float
+    details: dict[str, MatchupStats] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "team": self.team.to_dict(),
+            "winrate": round(self.winrate, 4),
+            "min_matchup_winrate": round(self.min_matchup_winrate, 4),
+            "fitness": round(self.fitness, 4),
+            "details": {k: v.to_dict() for k, v in self.details.items()},
+        }
+
+
+MatchupEvalFn = Callable[[Team, Team, int], MatchupStats]
+
+
+class EvolutionaryTeamBuilder:
+    """Optimizes 6-Pokemon Regulation M-D teams (composition + Champions SP spreads) against a meta pool."""
+
+    def __init__(
+        self,
+        bridge: Optional[ShowdownBridge],
+        candidate_sets: Sequence[PokemonSet],
+        benchmark_teams: Sequence[Team],
+        agent_factory: Optional[Callable[[], BattleAgent]] = None,
+        population_size: int = 12,
+        games_per_benchmark: int = 4,
+        num_workers: int = 4,
+        seed: int = 42,
+        elite_count: int = 3,
+        mutation_rate: float = 0.4,
+        mutate_sp: bool = True,
+        max_megas_per_team: int = 1,
+        matchup_evaluator: Optional[MatchupEvalFn] = None,
+    ) -> None:
+        self.bridge = bridge
+        self.candidate_sets = list(candidate_sets)
+        self.benchmark_teams = list(benchmark_teams)
+        self.population_size = max(2, population_size)
+        self.games_per_benchmark = max(1, games_per_benchmark)
+        self.num_workers = max(1, num_workers)
+        self.seed = seed
+        self.elite_count = max(1, min(elite_count, self.population_size // 2))
+        self.mutation_rate = mutation_rate
+        self.mutate_sp = mutate_sp
+        self.max_megas_per_team = max_megas_per_team
+        self._rng = random.Random(seed)
+        self._matchup_evaluator = matchup_evaluator
+
+        if agent_factory is not None:
+            self.agent_factory = agent_factory
+        else:
+            meta_copy = list(self.candidate_sets)
+            self.agent_factory = lambda: HeuristicAgent(meta_sets=meta_copy)
+
+        self._benchmark_packed: dict[str, str] = {}
+        self.history: list[dict[str, Any]] = []
+
+    # ------------------------------------------------------------------
+    # Team sampling, crossover, mutation (respecting Reg M-D rules)
+    # ------------------------------------------------------------------
+    def _can_add(self, chosen: list[PokemonSet], cand: PokemonSet, enforce_mega_cap: bool = True) -> bool:
+        sp_key = _base_species_key(cand.species)
+        item_key = normalize_id(cand.item)
+        for existing in chosen:
+            if _base_species_key(existing.species) == sp_key:
+                return False
+            if item_key and normalize_id(existing.item) == item_key:
+                return False
+        if enforce_mega_cap and cand.is_mega_stone_holder():
+            mega_cnt = sum(1 for m in chosen if m.is_mega_stone_holder())
+            if mega_cnt >= self.max_megas_per_team:
+                return False
+        return True
+
+    def _fill_team(self, base_mons: list[PokemonSet], name: str) -> Team:
+        chosen = [copy.deepcopy(m) for m in base_mons]
+        pool = list(self.candidate_sets)
+        self._rng.shuffle(pool)
+
+        # Pass 1: enforce mega cap (<= 1 mega stone per team)
+        for cand in pool:
+            if len(chosen) >= 6:
+                break
+            if self._can_add(chosen, cand, enforce_mega_cap=True):
+                chosen.append(copy.deepcopy(cand))
+
+        # Pass 2: relax mega cap if candidate pool is tiny
+        if len(chosen) < 6:
+            for cand in pool:
+                if len(chosen) >= 6:
+                    break
+                if self._can_add(chosen, cand, enforce_mega_cap=False):
+                    chosen.append(copy.deepcopy(cand))
+
+        if len(chosen) != 6:
+            raise ValueError(
+                f"Could not assemble a valid 6-Pokemon Reg M-D team from {len(self.candidate_sets)} candidate sets "
+                "(need at least 6 distinct species with distinct items)."
+            )
+        return Team(name=name, pokemon=chosen, archetype="evolved")
+
+    def sample_random_team(self, name: str) -> Team:
+        return self._fill_team([], name=name)
+
+    def _mutate_sp_spread(self, pset: PokemonSet) -> None:
+        """Perturb Champions SP spread while preserving 0 <= sp <= 32 and sum(sp) <= 66."""
+        sp = {s: int(pset.sp.get(s, 0)) for s in STATS}
+        # Pick one stat to transfer SP from and one stat to transfer SP to
+        nonzero = [s for s in STATS if sp[s] >= 2]
+        under_cap = [s for s in STATS if sp[s] <= MAX_SP_PER_STAT - 2]
+        if not nonzero or not under_cap:
+            return
+        donor = self._rng.choice(nonzero)
+        receiver = self._rng.choice([s for s in under_cap if s != donor] or under_cap)
+        delta = self._rng.choice([2, 4])
+        delta = min(delta, sp[donor], MAX_SP_PER_STAT - sp[receiver])
+        if delta <= 0:
+            return
+        sp[donor] -= delta
+        sp[receiver] += delta
+        # Ensure sum never exceeds MAX_TOTAL_SP
+        excess = sum(sp.values()) - MAX_TOTAL_SP
+        if excess > 0:
+            sp[receiver] = max(0, sp[receiver] - excess)
+        pset.sp = {k: v for k, v in sp.items() if v > 0}
+
+    def crossover(self, parent1: Team, parent2: Team, child_name: str) -> Team:
+        combined = list(parent1.pokemon) + list(parent2.pokemon)
+        self._rng.shuffle(combined)
+        chosen: list[PokemonSet] = []
+        for mon in combined:
+            if len(chosen) >= 6:
+                break
+            if self._can_add(chosen, mon, enforce_mega_cap=True):
+                chosen.append(copy.deepcopy(mon))
+        return self._fill_team(chosen, name=child_name)
+
+    def mutate(self, team: Team, name: str) -> Team:
+        mons = [copy.deepcopy(m) for m in team.pokemon]
+        # Structural mutation: replace 1 or 2 Pokemon
+        n_replace = 2 if self._rng.random() < 0.25 else 1
+        drop_indices = set(self._rng.sample(range(len(mons)), k=min(n_replace, len(mons))))
+        kept = [m for idx, m in enumerate(mons) if idx not in drop_indices]
+        mutated = self._fill_team(kept, name=name)
+
+        # Optional SP spread fine-tuning on 1 random slot
+        if self.mutate_sp and self._rng.random() < 0.5:
+            target_mon = self._rng.choice(mutated.pokemon)
+            self._mutate_sp_spread(target_mon)
+
+        return mutated
+
+    # ------------------------------------------------------------------
+    # Team evaluation
+    # ------------------------------------------------------------------
+    def _ensure_benchmark_packed(self) -> None:
+        if self._matchup_evaluator is not None or self.bridge is None:
+            return
+        for bteam in self.benchmark_teams:
+            if bteam.name not in self._benchmark_packed:
+                self._benchmark_packed[bteam.name] = self.bridge.pack_team(bteam)
+
+    def evaluate_team(self, team: Team, gen_idx: int, member_idx: int) -> EvaluatedTeam:
+        self._ensure_benchmark_packed()
+        details: dict[str, MatchupStats] = {}
+        team_packed: Optional[str] = None
+        if self._matchup_evaluator is None:
+            if self.bridge is None:
+                raise RuntimeError("ShowdownBridge is required when matchup_evaluator is not provided.")
+            team_packed = self.bridge.pack_team(team)
+
+        winrates: list[float] = []
+        for b_idx, bteam in enumerate(self.benchmark_teams):
+            game_seed = self.seed + gen_idx * 1009 + member_idx * 97 + b_idx * 17
+            if self._matchup_evaluator is not None:
+                stats = self._matchup_evaluator(team, bteam, game_seed)
+            else:
+                assert self.bridge is not None
+                stats = evaluate_matchup(
+                    bridge=self.bridge,
+                    team1=team,
+                    team2=bteam,
+                    agent1_factory=self.agent_factory,
+                    agent2_factory=self.agent_factory,
+                    n_games=self.games_per_benchmark,
+                    num_workers=self.num_workers,
+                    swap_sides=True,
+                    base_seed=game_seed,
+                    team1_packed=team_packed,
+                    team2_packed=self._benchmark_packed.get(bteam.name),
+                )
+            details[bteam.name] = stats
+            winrates.append(stats.p1_winrate)
+
+        avg_wr = sum(winrates) / len(winrates) if winrates else 0.0
+        min_wr = min(winrates) if winrates else 0.0
+        # Reward both high average winrate and resilience against the hardest meta matchup
+        fitness = 0.75 * avg_wr + 0.25 * min_wr
+
+        return EvaluatedTeam(
+            team=team,
+            winrate=avg_wr,
+            min_matchup_winrate=min_wr,
+            fitness=fitness,
+            details=details,
+        )
+
+    # ------------------------------------------------------------------
+    # Checkpointing (for Google Drive persistence / Colab resume)
+    # ------------------------------------------------------------------
+    def _save_checkpoint(
+        self,
+        checkpoint_path: Path,
+        generation: int,
+        evaluated: list[EvaluatedTeam],
+    ) -> None:
+        checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "generation": generation,
+            "seed": self.seed,
+            "population_size": self.population_size,
+            "games_per_benchmark": self.games_per_benchmark,
+            "history": self.history,
+            "evaluated": [item.to_dict() for item in evaluated],
+        }
+        tmp_path = checkpoint_path.with_suffix(checkpoint_path.suffix + ".tmp")
+        tmp_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        tmp_path.replace(checkpoint_path)
+
+    @staticmethod
+    def _load_checkpoint(checkpoint_path: Path) -> tuple[int, list[Team], list[dict[str, Any]], list[EvaluatedTeam]]:
+        raw = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+        gen = int(raw.get("generation", -1))
+        history = list(raw.get("history", []))
+        evaluated: list[EvaluatedTeam] = []
+        teams: list[Team] = []
+        for entry in raw.get("evaluated", []):
+            team = Team.from_dict(entry["team"])
+            teams.append(team)
+            details: dict[str, MatchupStats] = {}
+            for bname, d in entry.get("details", {}).items():
+                details[bname] = MatchupStats(
+                    team1_name=d.get("team1_name", team.name),
+                    team2_name=d.get("team2_name", bname),
+                    games=int(d.get("games", 0)),
+                    p1_wins=int(d.get("p1_wins", 0)),
+                    p2_wins=int(d.get("p2_wins", 0)),
+                    ties=int(d.get("ties", 0)),
+                    errors=int(d.get("errors", 0)),
+                    avg_turns=float(d.get("avg_turns", 0.0)),
+                )
+            evaluated.append(
+                EvaluatedTeam(
+                    team=team,
+                    winrate=float(entry.get("winrate", 0.0)),
+                    min_matchup_winrate=float(entry.get("min_matchup_winrate", 0.0)),
+                    fitness=float(entry.get("fitness", 0.0)),
+                    details=details,
+                )
+            )
+        return gen, teams, history, evaluated
+
+    # ------------------------------------------------------------------
+    # Main Evolutionary Loop
+    # ------------------------------------------------------------------
+    def _breed_next_generation(self, ranked: list[EvaluatedTeam], gen_idx: int) -> list[Team]:
+        elites = [copy.deepcopy(e.team) for e in ranked[: self.elite_count]]
+        next_pop: list[Team] = list(elites)
+
+        # Tournament selection + crossover/mutation
+        parents_pool = ranked[: max(self.elite_count + 2, len(ranked) // 2)]
+        child_idx = 0
+        while len(next_pop) < self.population_size:
+            child_idx += 1
+            cname = f"gen{gen_idx:02d}_cand{child_idx:02d}"
+            if self._rng.random() < 0.15:
+                # Fresh immigrant to maintain diversity
+                child = self.sample_random_team(cname)
+            else:
+                p1 = self._rng.choice(parents_pool).team
+                p2 = self._rng.choice(parents_pool).team
+                child = self.crossover(p1, p2, cname)
+                if self._rng.random() < self.mutation_rate:
+                    child = self.mutate(child, cname)
+            next_pop.append(child)
+        return next_pop
+
+    def run(
+        self,
+        generations: int = 5,
+        checkpoint_path: Optional[str | Path] = None,
+        verbose: bool = True,
+    ) -> list[EvaluatedTeam]:
+        """Run evolutionary optimization, resuming from ``checkpoint_path`` if it exists."""
+        ckpt = Path(checkpoint_path) if checkpoint_path is not None else None
+        start_gen = 0
+        evaluated: list[EvaluatedTeam] = []
+
+        if ckpt is not None and ckpt.exists():
+            saved_gen, _, saved_history, saved_eval = self._load_checkpoint(ckpt)
+            self.history = saved_history
+            evaluated = sorted(saved_eval, key=lambda x: x.fitness, reverse=True)
+            start_gen = saved_gen + 1
+            if verbose:
+                print(f"[Teambuilder] Resumed from {ckpt} (completed gen {saved_gen}, best fitness={evaluated[0].fitness:.3f})")
+            if start_gen >= generations:
+                return evaluated
+            population = self._breed_next_generation(evaluated, start_gen)
+        else:
+            population = [
+                self.sample_random_team(f"gen00_cand{i+1:02d}")
+                for i in range(self.population_size)
+            ]
+
+        for gen in range(start_gen, generations):
+            evaluated = [
+                self.evaluate_team(team, gen_idx=gen, member_idx=idx)
+                for idx, team in enumerate(population)
+            ]
+            evaluated.sort(key=lambda x: x.fitness, reverse=True)
+
+            best = evaluated[0]
+            avg_fit = sum(e.fitness for e in evaluated) / len(evaluated)
+            self.history.append(
+                {
+                    "generation": gen,
+                    "best_team": best.team.name,
+                    "best_fitness": round(best.fitness, 4),
+                    "best_winrate": round(best.winrate, 4),
+                    "best_min_winrate": round(best.min_matchup_winrate, 4),
+                    "mean_fitness": round(avg_fit, 4),
+                }
+            )
+            if verbose:
+                print(
+                    f"[Gen {gen:02d}] best={best.team.name} "
+                    f"winrate={best.winrate:.1%} min={best.min_matchup_winrate:.1%} "
+                    f"fitness={best.fitness:.3f} (pop_mean={avg_fit:.3f})"
+                )
+            if ckpt is not None:
+                self._save_checkpoint(ckpt, generation=gen, evaluated=evaluated)
+
+            if gen + 1 < generations:
+                population = self._breed_next_generation(evaluated, gen + 1)
+
+        return evaluated
