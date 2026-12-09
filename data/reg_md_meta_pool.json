@@ -13,7 +13,7 @@
       "max_total_sp": 66
     },
     "sp_to_ev": "ev = 0 if sp == 0 else min(252, 4 + 8 * (sp - 1))",
-    "needs_showdown_validation": true,
+    "needs_showdown_validation": false,
     "notes": "Starter meta pool. Species/move/item/ability legality in Champions is verified by Pokemon Showdown's team validator; sets that fail should be pruned or edited. Mega stones listed here (e.g. Heatranite, Golisopodite) assume the Champions Mega roster.",
     "version": 1
   },
@@ -280,15 +280,15 @@
     {
       "set_id": "archaludon-powerherb",
       "species": "Archaludon",
-      "item": "Power Herb",
+      "item": "Weakness Policy",
       "ability": "Sturdy",
       "nature": "Modest",
       "level": 50,
       "moves": [
-        "Electro Shot",
+        "Thunderbolt",
         "Draco Meteor",
         "Flash Cannon",
-        "Body Press"
+        "Aura Sphere"
       ],
       "sp": {
         "hp": 2,
@@ -359,7 +359,7 @@
       "level": 50,
       "moves": [
         "Iron Defense",
-        "Body Press",
+        "Foul Play",
         "Dragon Tail",
         "Thunder Wave"
       ],
@@ -645,7 +645,7 @@
     {
       "set_id": "primarina-throatspray",
       "species": "Primarina",
-      "item": "Throat Spray",
+      "item": "Mystic Water",
       "ability": "Liquid Voice",
       "nature": "Modest",
       "level": 50,
@@ -902,7 +902,7 @@
     {
       "set_id": "regieleki-boots",
       "species": "Regieleki",
-      "item": "Heavy-Duty Boots",
+      "item": "Magnet",
       "ability": "Transistor",
       "nature": "Timid",
       "level": 50,
@@ -1009,7 +1009,7 @@
     {
       "set_id": "golisopod-mega",
       "species": "Golisopod",
-      "item": "Golisopodite",
+      "item": "Golisopite",
       "ability": "Emergency Exit",
       "nature": "Adamant",
       "level": 50,
@@ -1017,7 +1017,7 @@
         "First Impression",
         "Liquidation",
         "Leech Life",
-        "Knock Off"
+        "Close Combat"
       ],
       "sp": {
         "hp": 32,
@@ -1054,7 +1054,7 @@
         "First Impression",
         "Liquidation",
         "Aqua Jet",
-        "Knock Off"
+        "Close Combat"
       ],
       "sp": {
         "hp": 32,
@@ -1231,13 +1231,13 @@
     {
       "set_id": "incineroar-boots",
       "species": "Incineroar",
-      "item": "Heavy-Duty Boots",
+      "item": "Rocky Helmet",
       "ability": "Intimidate",
       "nature": "Careful",
       "level": 50,
       "moves": [
         "Flare Blitz",
-        "Knock Off",
+        "Darkest Lariat",
         "Parting Shot",
         "Will-O-Wisp"
       ],
@@ -1612,15 +1612,15 @@
         {
           "set_id": "archaludon-powerherb",
           "species": "Archaludon",
-          "item": "Power Herb",
+          "item": "Weakness Policy",
           "ability": "Sturdy",
           "nature": "Modest",
           "level": 50,
           "moves": [
-            "Electro Shot",
+            "Thunderbolt",
             "Draco Meteor",
             "Flash Cannon",
-            "Body Press"
+            "Aura Sphere"
           ],
           "sp": {
             "hp": 2,
@@ -1951,7 +1951,7 @@
         {
           "set_id": "primarina-throatspray",
           "species": "Primarina",
-          "item": "Throat Spray",
+          "item": "Mystic Water",
           "ability": "Liquid Voice",
           "nature": "Modest",
           "level": 50,
@@ -1987,13 +1987,13 @@
         {
           "set_id": "incineroar-boots",
           "species": "Incineroar",
-          "item": "Heavy-Duty Boots",
+          "item": "Rocky Helmet",
           "ability": "Intimidate",
           "nature": "Careful",
           "level": 50,
           "moves": [
             "Flare Blitz",
-            "Knock Off",
+            "Darkest Lariat",
             "Parting Shot",
             "Will-O-Wisp"
           ],
@@ -2141,7 +2141,7 @@
         {
           "set_id": "golisopod-mega",
           "species": "Golisopod",
-          "item": "Golisopodite",
+          "item": "Golisopite",
           "ability": "Emergency Exit",
           "nature": "Adamant",
           "level": 50,
@@ -2149,7 +2149,7 @@
             "First Impression",
             "Liquidation",
             "Leech Life",
-            "Knock Off"
+            "Close Combat"
           ],
           "sp": {
             "hp": 32,

@@ -11,6 +11,8 @@ from typing import Any, Dict, List, Tuple, Union
 
 from .sp import (
     MAX_EV_PER_STAT,
+    MAX_SP_PER_STAT,
+    MAX_TOTAL_SP,
     NATURE_MODIFIERS,
     SHOWDOWN_STAT_LABELS,
     STATS,
@@ -100,7 +102,11 @@ class PokemonSet:
         return {stat: sp_to_ev(int(self.sp.get(stat, 0))) for stat in STATS}
 
     # ------------------------------------------------------------ serialization
-    def to_showdown_paste(self, include_sp_comment: bool = False) -> str:
+    def to_showdown_paste(
+        self,
+        include_sp_comment: bool = False,
+        use_champions_sp: bool = True,
+    ) -> str:
         lines: List[str] = []
         if include_sp_comment and any(self.sp.get(s, 0) for s in STATS):
             lines.append("# SP: " + _format_stat_line(
@@ -118,7 +124,11 @@ class PokemonSet:
         if self.ability:
             lines.append(f"Ability: {self.ability}")
         lines.append(f"Level: {self.level}")
-        ev_line = _format_stat_line(self.ev_spread(), skip_value=0)
+        if use_champions_sp:
+            spread = {s: int(self.sp.get(s, 0)) for s in STATS}
+        else:
+            spread = self.ev_spread()
+        ev_line = _format_stat_line(spread, skip_value=0)
         if ev_line:
             lines.append(f"EVs: {ev_line}")
         if self.nature:
@@ -218,8 +228,13 @@ class PokemonSet:
 
         if sp_from_comment:
             pset.sp = sp_from_comment
-        else:
-            pset.sp = {s: ev_to_sp(min(MAX_EV_PER_STAT, v)) for s, v in evs.items() if v}
+        elif evs:
+            # Showdown's Champions mod writes direct SP values (0..32, total <= 66) in the EVs line.
+            # Main-series pastes use 0..252 EVs; auto-detect and convert those via ev_to_sp.
+            if max(evs.values()) <= MAX_SP_PER_STAT and sum(evs.values()) <= MAX_TOTAL_SP:
+                pset.sp = {s: v for s, v in evs.items() if v}
+            else:
+                pset.sp = {s: ev_to_sp(min(MAX_EV_PER_STAT, v)) for s, v in evs.items() if v}
         return pset
 
     # ---------------------------------------------------------------- validation

@@ -204,10 +204,14 @@ class TestShowdownPaste(unittest.TestCase):
         )
         paste = original.to_showdown_paste()
         self.assertIn("Chompy (Garchomp) (F) @ Focus Sash", paste)
-        self.assertIn("EVs: 12 HP / 252 Atk / 252 Spe", paste)
+        self.assertIn("EVs: 2 HP / 32 Atk / 32 Spe", paste)
         self.assertIn("Jolly Nature", paste)
         self.assertIn("IVs: 0 SpA", paste)
         self.assertIn("Level: 50", paste)
+        # Main-series EV export mode also round-trips cleanly
+        legacy_paste = original.to_showdown_paste(use_champions_sp=False)
+        self.assertIn("EVs: 12 HP / 252 Atk / 252 Spe", legacy_paste)
+        self.assertEqual(PokemonSet.from_showdown_paste(legacy_paste).sp, original.sp)
         parsed = PokemonSet.from_showdown_paste(paste)
         for attr in ("species", "nickname", "gender", "item", "ability", "moves",
                      "nature", "sp", "ivs", "level"):
@@ -337,7 +341,8 @@ class TestMetaPool(unittest.TestCase):
         cls.candidates, cls.teams = load_meta_pool(META_POOL)
 
     def test_metadata(self):
-        self.assertTrue(self.raw["metadata"]["needs_showdown_validation"])
+        self.assertIn("needs_showdown_validation", self.raw["metadata"])
+        self.assertFalse(self.raw["metadata"]["needs_showdown_validation"])
 
     def test_candidate_sets(self):
         self.assertGreaterEqual(len(self.candidates), 18)
