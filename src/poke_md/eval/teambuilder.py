@@ -99,6 +99,7 @@ class EvolutionaryTeamBuilder:
         max_megas_per_team: int = 1,
         sampling_mode: str = "ucb",
         ucb_c: float = 0.45,
+        freerider_penalty: float = 0.04,
         matchup_evaluator: Optional[MatchupEvalFn] = None,
     ) -> None:
         self.bridge = bridge
@@ -120,6 +121,7 @@ class EvolutionaryTeamBuilder:
         self.max_megas_per_team = max_megas_per_team
         self.sampling_mode = sampling_mode
         self.ucb_c = ucb_c
+        self.freerider_penalty = freerider_penalty
         self._rng = random.Random(seed)
         self._matchup_evaluator = matchup_evaluator
 
@@ -298,15 +300,38 @@ class EvolutionaryTeamBuilder:
         if not pool or not pset.moves:
             return False
         viable_moves = list(pool.get("viable_moves", []))
+        slot_idx = self._rng.randrange(len(pset.moves))
+        kept_moves = [m for i, m in enumerate(pset.moves) if i != slot_idx]
         existing_ids = {normalize_id(m) for m in pset.moves}
         is_av = normalize_id(pset.item) == "assaultvest"
-        candidates = [
-            m for m in viable_moves
-            if normalize_id(m) not in existing_ids and (not is_av or not _is_status_move(m))
-        ]
+
+        # Track (move_type, category) of kept standard (non-priority, non-pivot) attacks
+        kept_standard_attacks: set[tuple[str, str]] = set()
+        for km in kept_moves:
+            kinfo = lookup_move_info(km)
+            if kinfo.category != "Status" and kinfo.priority <= 0 and kinfo.tag != "pivot":
+                kept_standard_attacks.add((kinfo.move_type.lower(), kinfo.category))
+
+        candidates = []
+        for m in viable_moves:
+            if normalize_id(m) in existing_ids:
+                continue
+            if is_av and _is_status_move(m):
+                continue
+            minfo = lookup_move_info(m)
+            # Avoid redundant same-type & same-category standard attack (e.g. Earthquake + Stomping Tantrum)
+            # while still permitting priority (Aqua Jet + Liquidation) and pivot (Volt Switch + Thunderbolt)
+            if (
+                minfo.category != "Status"
+                and minfo.priority <= 0
+                and minfo.tag != "pivot"
+                and (minfo.move_type.lower(), minfo.category) in kept_standard_attacks
+            ):
+                continue
+            candidates.append(m)
+
         if not candidates:
             return False
-        slot_idx = self._rng.randrange(len(pset.moves))
         pset.moves[slot_idx] = self._rng.choice(candidates)
         return True
 
@@ -314,6 +339,13 @@ class EvolutionaryTeamBuilder:
         pool = self._lookup_species_pool(pset.species)
         if not pool:
             return False
+        # Protect Mega-reliant low-BST Pokemon (e.g., Mawile BST=380, Sableye=380, Lopunny=480)
+        # from losing their Mega Stone and turning into a dead non-Mega slot.
+        if pset.is_mega_stone_holder() and pset.base_stats:
+            bst = sum(int(v) for v in pset.base_stats.values())
+            if 0 < bst < 490:
+                return False
+
         viable_items = list(pool.get("viable_items", []))
         other_items = {normalize_id(m.item) for m in team_mons if m is not pset and m.item}
         other_megas = sum(1 for m in team_mons if m is not pset and m.is_mega_stone_holder())
@@ -437,6 +469,28 @@ class EvolutionaryTeamBuilder:
         min_wr = min(winrates) if winrates else 0.0
         # Reward both high average winrate and resilience against the hardest meta matchup
         fitness = 0.75 * avg_wr + 0.25 * min_wr
+
+        # Freerider / dead-slot check: penalize slots that are almost never brought in 6->3 preview
+        total_picks_by_species: dict[str, int] = {}
+        total_tracked_games = 0
+        for st in details.values():
+            if st.p1_slot_picks:
+                total_tracked_games += max(0, st.p1_wins + st.p2_wins + st.ties)
+                for sp, cnt in st.p1_slot_picks.items():
+                    key = normalize_id(sp)
+                    total_picks_by_species[key] = total_picks_by_species.get(key, 0) + int(cnt)
+
+        if total_tracked_games > 0 and self.freerider_penalty > 0.0:
+            unused_slots = 0
+            for mon in team.pokemon:
+                picks = total_picks_by_species.get(normalize_id(mon.species), 0)
+                if (picks / total_tracked_games) < 0.05:
+                    unused_slots += 1
+            if unused_slots > 0:
+                fitness = max(0.0, fitness - self.freerider_penalty * unused_slots)
+            else:
+                # Small bonus when all 6 team members genuinely contribute across matchups
+                fitness = min(1.0, fitness + 0.02)
 
         return EvaluatedTeam(
             team=team,

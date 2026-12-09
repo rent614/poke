@@ -44,6 +44,8 @@ class BattleResult:
     p2_remaining: int
     error: Optional[str] = None
     log: list[str] = field(default_factory=list)
+    p1_brought: list[str] = field(default_factory=list)
+    p2_brought: list[str] = field(default_factory=list)
 
 
 class _PersistentWorker:
@@ -299,6 +301,18 @@ class ShowdownBridge:
         legal = extract_legal_actions(req)
         return legal[0] if legal else "default"
 
+    @staticmethod
+    def _extract_brought_species(req: RequestState, choice: str) -> list[str]:
+        raw = choice.strip().lower()
+        if raw.startswith("team"):
+            raw = raw[4:].strip()
+        digits = [int(ch) for ch in raw if ch in "123456"]
+        brought: list[str] = []
+        for slot in digits[: req.max_team_size]:
+            if 1 <= slot <= len(req.party):
+                brought.append(req.party[slot - 1].species)
+        return brought
+
     def _run_battle_persistent(
         self,
         packed1: str,
@@ -320,6 +334,7 @@ class ShowdownBridge:
         healthy = True
         pending_requests: dict[str, RequestState] = {}
         last_sent_rqid: dict[str, int] = {"p1": -1, "p2": -1}
+        brought_by_side: dict[str, list[str]] = {"p1": [], "p2": []}
         error_msg: Optional[str] = None
 
         try:
@@ -430,6 +445,8 @@ class ShowdownBridge:
                         choice = self._fallback_choice(req)
                     if not choice:
                         choice = self._fallback_choice(req)
+                    if req.team_preview:
+                        brought_by_side[side_id] = self._extract_brought_species(req, choice)
                     w.send_message({"cmd": "write", "line": f">{side_id} {choice}"})
                     last_sent_rqid[side_id] = req.rqid
         except Exception as exc:
@@ -453,6 +470,8 @@ class ShowdownBridge:
             p2_remaining=state.sides["p2"].alive_count(state.team_size),
             error=error_msg,
             log=state.log if record_log else [],
+            p1_brought=brought_by_side["p1"],
+            p2_brought=brought_by_side["p2"],
         )
 
     def _read_chunk(self, proc: subprocess.Popen[str]) -> Optional[list[str]]:
@@ -525,6 +544,7 @@ class ShowdownBridge:
 
         pending_requests: dict[str, RequestState] = {}
         last_sent_rqid: dict[str, int] = {"p1": -1, "p2": -1}
+        brought_by_side: dict[str, list[str]] = {"p1": [], "p2": []}
         error_msg: Optional[str] = None
 
         try:
@@ -623,4 +643,6 @@ class ShowdownBridge:
             p2_remaining=state.sides["p2"].alive_count(state.team_size),
             error=error_msg,
             log=state.log if record_log else [],
+            p1_brought=brought_by_side["p1"],
+            p2_brought=brought_by_side["p2"],
         )

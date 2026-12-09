@@ -10,7 +10,7 @@
     "auto_standard_sets": 260,
     "auto_mega_sets": 80,
     "species_pools_count": 285,
-    "benchmark_teams_count": 10
+    "benchmark_teams_count": 14
   },
   "candidate_sets": [
     {
@@ -1947,7 +1947,7 @@
       "moves": [
         "Moonblast",
         "Air Slash",
-        "Meteor Beam",
+        "Fire Blast",
         "Calm Mind"
       ],
       "sp": {
@@ -1984,8 +1984,8 @@
       "level": 50,
       "moves": [
         "Moonblast",
-        "Meteor Beam",
         "Fire Blast",
+        "Hyper Voice",
         "Calm Mind"
       ],
       "sp": {
@@ -2805,7 +2805,7 @@
       "moves": [
         "Surf",
         "Psychic",
-        "Meteor Beam",
+        "Ice Beam",
         "Agility"
       ],
       "sp": {
@@ -2844,7 +2844,7 @@
       "moves": [
         "Surf",
         "Psychic",
-        "Meteor Beam",
+        "Ice Beam",
         "Agility"
       ],
       "sp": {
@@ -3593,7 +3593,7 @@
         "Eruption",
         "Focus Blast",
         "Extrasensory",
-        "Burn Up"
+        "Overheat"
       ],
       "sp": {
         "hp": 2,
@@ -3777,7 +3777,7 @@
       "moves": [
         "Thunderbolt",
         "Dragon Pulse",
-        "Meteor Beam",
+        "Focus Blast",
         "Agility"
       ],
       "sp": {
@@ -3814,8 +3814,8 @@
       "level": 50,
       "moves": [
         "Thunderbolt",
-        "Meteor Beam",
         "Dragon Pulse",
+        "Focus Blast",
         "Agility"
       ],
       "sp": {
@@ -4072,7 +4072,7 @@
         "Rest",
         "Spikes",
         "Volt Switch",
-        "Steel Roller"
+        "Gyro Ball"
       ],
       "sp": {
         "hp": 32,
@@ -4106,7 +4106,7 @@
       "nature": "Adamant",
       "level": 50,
       "moves": [
-        "Steel Roller",
+        "Gyro Ball",
         "Earthquake",
         "Double-Edge",
         "Curse"
@@ -4147,7 +4147,7 @@
         "Rest",
         "Stealth Rock",
         "Protect",
-        "Steel Roller"
+        "Earthquake"
       ],
       "sp": {
         "hp": 32,
@@ -4183,7 +4183,7 @@
       "moves": [
         "Liquidation",
         "Gunk Shot",
-        "Steel Roller",
+        "Double-Edge",
         "Curse"
       ],
       "sp": {
@@ -5052,7 +5052,7 @@
       "nature": "Adamant",
       "level": 50,
       "moves": [
-        "Steel Roller",
+        "Heavy Slam",
         "Outrage",
         "Double-Edge",
         "Curse"
@@ -5089,7 +5089,7 @@
       "nature": "Adamant",
       "level": 50,
       "moves": [
-        "Steel Roller",
+        "Heavy Slam",
         "Head Smash",
         "Outrage",
         "Curse"
@@ -6093,7 +6093,7 @@
       "level": 50,
       "moves": [
         "Ice Spinner",
-        "Steel Roller",
+        "Earthquake",
         "Ice Shard"
       ],
       "sp": {
@@ -6130,7 +6130,7 @@
       "level": 50,
       "moves": [
         "Ice Spinner",
-        "Steel Roller",
+        "Earthquake",
         "Ice Shard"
       ],
       "sp": {
@@ -6242,7 +6242,7 @@
       "nature": "Jolly",
       "level": 50,
       "moves": [
-        "Steel Roller",
+        "Gyro Ball",
         "Psychic Fangs",
         "Double-Edge",
         "Bullet Punch"
@@ -6281,7 +6281,7 @@
       "nature": "Adamant",
       "level": 50,
       "moves": [
-        "Steel Roller",
+        "Gyro Ball",
         "Psychic Fangs",
         "Double-Edge",
         "Bullet Punch"
@@ -6393,7 +6393,7 @@
         "Rest",
         "Stealth Rock",
         "Protect",
-        "Steel Roller"
+        "Heavy Slam"
       ],
       "sp": {
         "hp": 32,
@@ -6728,7 +6728,7 @@
         "Rest",
         "Stealth Rock",
         "Protect",
-        "Steel Roller"
+        "Heavy Slam"
       ],
       "sp": {
         "hp": 32,
@@ -8413,7 +8413,7 @@
       "moves": [
         "Megahorn",
         "Gunk Shot",
-        "Steel Roller",
+        "Double-Edge",
         "Swords Dance"
       ],
       "sp": {
@@ -8451,7 +8451,7 @@
       "moves": [
         "Megahorn",
         "Gunk Shot",
-        "Steel Roller",
+        "Double-Edge",
         "Swords Dance"
       ],
       "sp": {
@@ -9458,7 +9458,7 @@
       "moves": [
         "Wood Hammer",
         "Close Combat",
-        "Steel Roller",
+        "Double-Edge",
         "Belly Drum"
       ],
       "sp": {
@@ -9496,7 +9496,7 @@
       "moves": [
         "Wood Hammer",
         "Close Combat",
-        "Steel Roller",
+        "Double-Edge",
         "Belly Drum"
       ],
       "sp": {
@@ -10658,7 +10658,7 @@
         "Rest",
         "Stealth Rock",
         "Encore",
-        "Meteor Beam"
+        "Ice Beam"
       ],
       "sp": {
         "hp": 32,
@@ -12993,10 +12993,10 @@
       "nature": "Modest",
       "level": 50,
       "moves": [
-        "Burn Up",
+        "Overheat",
         "Shadow Ball",
         "Earth Power",
-        "Overheat"
+        "Fire Blast"
       ],
       "sp": {
         "hp": 32,
@@ -13068,7 +13068,7 @@
       "nature": "Jolly",
       "level": 50,
       "moves": [
-        "Double Shock",
+        "Supercell Slam",
         "Close Combat",
         "Double-Edge",
         "Bulk Up"
@@ -13254,9 +13254,9 @@
       "nature": "Modest",
       "level": 50,
       "moves": [
-        "Burn Up",
+        "Armor Cannon",
         "Psychic",
-        "Meteor Beam",
+        "Energy Ball",
         "Calm Mind"
       ],
       "sp": {
@@ -13663,7 +13663,7 @@
       "nature": "Timid",
       "level": 50,
       "moves": [
-        "Meteor Beam",
+        "Power Gem",
         "Sludge Wave",
         "Earth Power",
         "Sludge Bomb"
@@ -13702,7 +13702,7 @@
       "nature": "Timid",
       "level": 50,
       "moves": [
-        "Meteor Beam",
+        "Power Gem",
         "Sludge Wave",
         "Earth Power",
         "Sludge Bomb"
@@ -14437,12 +14437,12 @@
         "Wish",
         "Calm Mind",
         "Stealth Rock",
-        "Meteor Beam",
         "Encore",
         "Protect",
         "Substitute",
         "Thunder Wave",
-        "Trick"
+        "Trick",
+        "Fire Blast"
       ],
       "viable_items": [
         "Clefablite",
@@ -14551,7 +14551,6 @@
         "Moonblast",
         "Hyper Voice",
         "Mega Kick",
-        "Steel Roller",
         "Body Slam",
         "Play Rough",
         "Alluring Voice",
@@ -14561,7 +14560,8 @@
         "Wish",
         "Calm Mind",
         "Nasty Plot",
-        "Stealth Rock"
+        "Stealth Rock",
+        "Facade"
       ],
       "viable_items": [
         "Choice Specs",
@@ -14703,7 +14703,6 @@
     "arcanine": {
       "species": "Arcanine",
       "viable_moves": [
-        "Burn Up",
         "Raging Fury",
         "Flare Blitz",
         "Overheat",
@@ -14717,7 +14716,8 @@
         "Double-Edge",
         "Agility",
         "Curse",
-        "Close Combat"
+        "Close Combat",
+        "Temper Flare"
       ],
       "viable_items": [
         "Choice Band",
@@ -15103,12 +15103,12 @@
         "Recover",
         "Rest",
         "Agility",
-        "Meteor Beam",
         "Protect",
         "Substitute",
         "Thunder Wave",
         "Trick",
-        "Trick Room"
+        "Trick Room",
+        "Ice Beam"
       ],
       "viable_items": [
         "Starminite",
@@ -15700,7 +15700,6 @@
       "species": "Typhlosion",
       "viable_moves": [
         "Eruption",
-        "Burn Up",
         "Overheat",
         "Fire Blast",
         "Flamethrower",
@@ -15713,7 +15712,8 @@
         "Substitute",
         "Will-O-Wisp",
         "Focus Blast",
-        "Extrasensory"
+        "Extrasensory",
+        "Shadow Ball"
       ],
       "viable_items": [
         "Choice Specs",
@@ -15738,7 +15738,6 @@
       "species": "Typhlosion-Hisui",
       "viable_moves": [
         "Eruption",
-        "Burn Up",
         "Overheat",
         "Fire Blast",
         "Flamethrower",
@@ -15751,7 +15750,8 @@
         "Burning Jealousy",
         "Protect",
         "Roar",
-        "Substitute"
+        "Substitute",
+        "Will-O-Wisp"
       ],
       "viable_items": [
         "Choice Specs",
@@ -15858,14 +15858,14 @@
         "Rest",
         "Agility",
         "Thunder",
-        "Meteor Beam",
         "Rising Voltage",
         "Protect",
         "Roar",
         "Substitute",
         "Thunder Wave",
         "Parabolic Charge",
-        "Dragon Pulse"
+        "Dragon Pulse",
+        "Focus Blast"
       ],
       "viable_items": [
         "Ampharosite",
@@ -15902,7 +15902,8 @@
         "Belly Drum",
         "Superpower",
         "Muddy Water",
-        "Encore"
+        "Encore",
+        "Protect"
       ],
       "viable_items": [
         "Choice Specs",
@@ -16119,7 +16120,6 @@
     "forretress": {
       "species": "Forretress",
       "viable_moves": [
-        "Steel Roller",
         "Gyro Ball",
         "Heavy Slam",
         "Iron Head",
@@ -16133,7 +16133,8 @@
         "Pin Missile",
         "Smart Strike",
         "Earthquake",
-        "Protect"
+        "Protect",
+        "Substitute"
       ],
       "viable_items": [
         "Choice Band",
@@ -16157,7 +16158,6 @@
     "steelix": {
       "species": "Steelix",
       "viable_moves": [
-        "Steel Roller",
         "Earthquake",
         "High Horsepower",
         "Gyro Ball",
@@ -16171,7 +16171,8 @@
         "Drill Run",
         "Stealth Rock",
         "Iron Tail",
-        "Stomping Tantrum"
+        "Stomping Tantrum",
+        "Protect"
       ],
       "viable_items": [
         "Steelixite",
@@ -16197,7 +16198,6 @@
       "species": "Qwilfish",
       "viable_moves": [
         "Gunk Shot",
-        "Steel Roller",
         "Liquidation",
         "Aqua Tail",
         "Poison Jab",
@@ -16210,7 +16210,8 @@
         "Toxic Spikes",
         "Flip Turn",
         "Destiny Bond",
-        "Haze"
+        "Haze",
+        "Protect"
       ],
       "viable_items": [
         "Choice Band",
@@ -16699,7 +16700,6 @@
     "aggron": {
       "species": "Aggron",
       "viable_moves": [
-        "Steel Roller",
         "Head Smash",
         "Heavy Slam",
         "Outrage",
@@ -16713,7 +16713,8 @@
         "Iron Tail",
         "Rock Slide",
         "Smart Strike",
-        "Rock Blast"
+        "Rock Blast",
+        "Earthquake"
       ],
       "viable_items": [
         "Aggronite",
@@ -17422,7 +17423,6 @@
       "species": "Glalie",
       "viable_moves": [
         "Ice Beam",
-        "Steel Roller",
         "Ice Spinner",
         "Rest",
         "Icicle Spear",
@@ -17434,7 +17434,8 @@
         "Protect",
         "Substitute",
         "Switcheroo",
-        "Taunt"
+        "Taunt",
+        "Ice Fang"
       ],
       "viable_items": [
         "Glalitite",
@@ -17501,7 +17502,6 @@
     "metagross": {
       "species": "Metagross",
       "viable_moves": [
-        "Steel Roller",
         "Gyro Ball",
         "Psychic Fangs",
         "Meteor Mash",
@@ -17514,7 +17514,8 @@
         "Earthquake",
         "Protect",
         "Substitute",
-        "Trick"
+        "Trick",
+        "Body Slam"
       ],
       "viable_items": [
         "Metagrossite",
@@ -17615,7 +17616,6 @@
     "registeel": {
       "species": "Registeel",
       "viable_moves": [
-        "Steel Roller",
         "Heavy Slam",
         "Flash Cannon",
         "Iron Head",
@@ -17624,12 +17624,13 @@
         "Curse",
         "Superpower",
         "Stealth Rock",
-        "Meteor Beam",
         "Earthquake",
         "Protect",
         "Substitute",
         "Thunder Wave",
-        "Mega Kick"
+        "Mega Kick",
+        "Thunderbolt",
+        "Body Slam"
       ],
       "viable_items": [
         "Choice Band",
@@ -18004,8 +18005,6 @@
     "bastiodon": {
       "species": "Bastiodon",
       "viable_moves": [
-        "Steel Roller",
-        "Meteor Beam",
         "Heavy Slam",
         "Outrage",
         "Flash Cannon",
@@ -18018,7 +18017,9 @@
         "Stealth Rock",
         "Iron Tail",
         "Rock Slide",
-        "Rock Blast"
+        "Rock Blast",
+        "Earthquake",
+        "Protect"
       ],
       "viable_items": [
         "Choice Band",
@@ -19503,7 +19504,6 @@
       "viable_moves": [
         "Megahorn",
         "Gunk Shot",
-        "Steel Roller",
         "Leech Life",
         "Poison Jab",
         "X-Scissor",
@@ -19515,7 +19515,8 @@
         "Toxic Spikes",
         "Pin Missile",
         "Cross Poison",
-        "Earthquake"
+        "Earthquake",
+        "Protect"
       ],
       "viable_items": [
         "Scolipite",
@@ -20395,7 +20396,6 @@
         "Wood Hammer",
         "Close Combat",
         "Superpower",
-        "Steel Roller",
         "Low Kick",
         "Hammer Arm",
         "Body Press",
@@ -20406,7 +20406,8 @@
         "Bullet Seed",
         "Belly Drum",
         "Bulk Up",
-        "Curse"
+        "Curse",
+        "Swords Dance"
       ],
       "viable_items": [
         "Chesnaughtite",
@@ -21324,7 +21325,6 @@
     "aurorus": {
       "species": "Aurorus",
       "viable_moves": [
-        "Meteor Beam",
         "Ice Beam",
         "Rest",
         "Calm Mind",
@@ -21337,7 +21337,8 @@
         "Substitute",
         "Thunder Wave",
         "Earth Power",
-        "Hyper Voice"
+        "Hyper Voice",
+        "Psychic"
       ],
       "viable_items": [
         "Choice Specs",
@@ -23937,7 +23938,6 @@
     "skeledirge": {
       "species": "Skeledirge",
       "viable_moves": [
-        "Burn Up",
         "Overheat",
         "Fire Blast",
         "Flamethrower",
@@ -23951,7 +23951,8 @@
         "Roar",
         "Substitute",
         "Will-O-Wisp",
-        "Yawn"
+        "Yawn",
+        "Hex"
       ],
       "viable_items": [
         "Choice Specs",
@@ -24013,7 +24014,6 @@
     "pawmot": {
       "species": "Pawmot",
       "viable_moves": [
-        "Double Shock",
         "Close Combat",
         "Supercell Slam",
         "Low Kick",
@@ -24027,7 +24027,8 @@
         "Brick Break",
         "Thunder Punch",
         "Encore",
-        "Protect"
+        "Protect",
+        "Substitute"
       ],
       "viable_items": [
         "Choice Band",
@@ -24225,7 +24226,6 @@
     "armarouge": {
       "species": "Armarouge",
       "viable_moves": [
-        "Burn Up",
         "Armor Cannon",
         "Overheat",
         "Fire Blast",
@@ -24238,8 +24238,9 @@
         "Rest",
         "Calm Mind",
         "Mystical Fire",
-        "Meteor Beam",
-        "Destiny Bond"
+        "Destiny Bond",
+        "Protect",
+        "Substitute"
       ],
       "viable_items": [
         "Choice Specs",
@@ -24277,7 +24278,7 @@
         "Substitute",
         "Taunt",
         "Will-O-Wisp",
-        "Burn Up"
+        "Dragon Claw"
       ],
       "viable_items": [
         "Choice Band",
@@ -24614,7 +24615,6 @@
     "glimmora": {
       "species": "Glimmora",
       "viable_moves": [
-        "Meteor Beam",
         "Sludge Wave",
         "Sludge Bomb",
         "Power Gem",
@@ -24628,7 +24628,8 @@
         "Venoshock",
         "Earth Power",
         "Energy Ball",
-        "Ancient Power"
+        "Ancient Power",
+        "Dazzling Gleam"
       ],
       "viable_items": [
         "Glimmoranite",
@@ -25035,12 +25036,10 @@
       "species": "Archaludon",
       "viable_moves": [
         "Draco Meteor",
-        "Electro Shot",
         "Dragon Pulse",
         "Flash Cannon",
         "Rest",
         "Stealth Rock",
-        "Meteor Beam",
         "Protect",
         "Roar",
         "Substitute",
@@ -25048,7 +25047,9 @@
         "Thunderbolt",
         "Aura Sphere",
         "Dark Pulse",
-        "Outrage"
+        "Outrage",
+        "Thunder",
+        "Gyro Ball"
       ],
       "viable_items": [
         "Choice Specs",
@@ -26966,7 +26967,7 @@
           "nature": "Jolly",
           "level": 50,
           "moves": [
-            "Steel Roller",
+            "Gyro Ball",
             "Psychic Fangs",
             "Double-Edge",
             "Bullet Punch"
@@ -27417,6 +27418,938 @@
           "role_tags": [
             "physical_attacker",
             "priority",
+            "choice"
+          ],
+          "is_curated": true
+        }
+      ]
+    },
+    {
+      "name": "Mega Mawile Priority SFD",
+      "archetype": "ranked_priority_offense",
+      "notes": "Steel-Fairy-Dragon priority hyper offense discovered in early meta runs (with Mega Mawile).",
+      "pokemon": [
+        {
+          "set_id": "mawile-mega",
+          "species": "Mawile",
+          "item": "Mawilite",
+          "ability": "Intimidate",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Play Rough",
+            "Iron Head",
+            "Sucker Punch",
+            "Swords Dance"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Steel",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 50,
+            "atk": 85,
+            "def": 85,
+            "spa": 55,
+            "spd": 55,
+            "spe": 50
+          },
+          "role_tags": [
+            "mega",
+            "physical_attacker",
+            "priority"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "garchomp-scarf",
+          "species": "Garchomp",
+          "item": "Choice Scarf",
+          "ability": "Rough Skin",
+          "nature": "Jolly",
+          "level": 50,
+          "moves": [
+            "Earthquake",
+            "Outrage",
+            "Stone Edge",
+            "Poison Jab"
+          ],
+          "sp": {
+            "atk": 32,
+            "spd": 2,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Ground"
+          ],
+          "base_stats": {
+            "hp": 108,
+            "atk": 130,
+            "def": 95,
+            "spa": 80,
+            "spd": 85,
+            "spe": 102
+          },
+          "role_tags": [
+            "physical_attacker",
+            "revenge_killer",
+            "choice"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "gholdengo-shuca",
+          "species": "Gholdengo",
+          "item": "Shuca Berry",
+          "ability": "Good as Gold",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Make It Rain",
+            "Shadow Ball",
+            "Nasty Plot",
+            "Recover"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spe": 2
+          },
+          "ivs": {},
+          "types": [
+            "Steel",
+            "Ghost"
+          ],
+          "base_stats": {
+            "hp": 87,
+            "atk": 60,
+            "def": 95,
+            "spa": 133,
+            "spd": 91,
+            "spe": 84
+          },
+          "role_tags": [
+            "special_attacker",
+            "setup",
+            "spinblocker"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "kingambit-blackglasses",
+          "species": "Kingambit",
+          "item": "Black Glasses",
+          "ability": "Supreme Overlord",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Kowtow Cleave",
+            "Sucker Punch",
+            "Iron Head",
+            "Swords Dance"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Dark",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 100,
+            "atk": 135,
+            "def": 120,
+            "spa": 60,
+            "spd": 85,
+            "spe": 50
+          },
+          "role_tags": [
+            "physical_attacker",
+            "priority",
+            "late_game"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "primarina-av",
+          "species": "Primarina",
+          "item": "Assault Vest",
+          "ability": "Torrent",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Surf",
+            "Moonblast",
+            "Ice Beam",
+            "Flip Turn"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Water",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 74,
+            "def": 74,
+            "spa": 126,
+            "spd": 116,
+            "spe": 60
+          },
+          "role_tags": [
+            "special_attacker",
+            "bulky",
+            "pivot"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "dragonite-band",
+          "species": "Dragonite",
+          "item": "Choice Band",
+          "ability": "Multiscale",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Extreme Speed",
+            "Outrage",
+            "Earthquake",
+            "Fire Punch"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spe": 2
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Flying"
+          ],
+          "base_stats": {
+            "hp": 91,
+            "atk": 134,
+            "def": 95,
+            "spa": 100,
+            "spd": 100,
+            "spe": 80
+          },
+          "role_tags": [
+            "physical_attacker",
+            "priority",
+            "choice"
+          ],
+          "is_curated": true
+        }
+      ]
+    },
+    {
+      "name": "Unaware Stall & Hazards",
+      "archetype": "stall_hazards",
+      "notes": "Hard defensive stall core with Unaware walls, recovery, and entry hazards.",
+      "pokemon": [
+        {
+          "set_id": "dondozo-leftovers",
+          "species": "Dondozo",
+          "item": "Leftovers",
+          "ability": "Unaware",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Wave Crash",
+            "Body Press",
+            "Rest",
+            "Sleep Talk"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Water"
+          ],
+          "base_stats": {
+            "hp": 150,
+            "atk": 100,
+            "def": 115,
+            "spa": 65,
+            "spd": 65,
+            "spe": 35
+          },
+          "role_tags": [
+            "physical_wall",
+            "unaware",
+            "bulky"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "skeledirge-auto-special",
+          "species": "Skeledirge",
+          "item": "Assault Vest",
+          "ability": "Unaware",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Overheat",
+            "Shadow Ball",
+            "Earth Power",
+            "Fire Blast"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Fire",
+            "Ghost"
+          ],
+          "base_stats": {
+            "hp": 104,
+            "atk": 75,
+            "def": 100,
+            "spa": 110,
+            "spd": 75,
+            "spe": 66
+          },
+          "role_tags": [
+            "special",
+            "bulky"
+          ],
+          "is_curated": false
+        },
+        {
+          "set_id": "corviknight-leftovers",
+          "species": "Corviknight",
+          "item": "Sitrus Berry",
+          "ability": "Pressure",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Brave Bird",
+            "Body Press",
+            "Roost",
+            "U-turn"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Flying",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 98,
+            "atk": 87,
+            "def": 105,
+            "spa": 53,
+            "spd": 85,
+            "spe": 67
+          },
+          "role_tags": [
+            "physical_wall",
+            "pivot",
+            "defogger"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "hippowdon-sitrus",
+          "species": "Hippowdon",
+          "item": "Life Orb",
+          "ability": "Sand Stream",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Earthquake",
+            "Slack Off",
+            "Stealth Rock",
+            "Whirlwind"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Ground"
+          ],
+          "base_stats": {
+            "hp": 108,
+            "atk": 112,
+            "def": 118,
+            "spa": 68,
+            "spd": 72,
+            "spe": 47
+          },
+          "role_tags": [
+            "physical_wall",
+            "hazard_setter",
+            "weather"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "toxapex-auto-wall",
+          "species": "Toxapex",
+          "item": "Focus Sash",
+          "ability": "Regenerator",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Recover",
+            "Toxic Spikes",
+            "Haze",
+            "Gunk Shot"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Poison",
+            "Water"
+          ],
+          "base_stats": {
+            "hp": 50,
+            "atk": 63,
+            "def": 152,
+            "spa": 53,
+            "spd": 142,
+            "spe": 35
+          },
+          "role_tags": [
+            "wall",
+            "support"
+          ],
+          "is_curated": false
+        },
+        {
+          "set_id": "latias-mega",
+          "species": "Latias",
+          "item": "Latiasite",
+          "ability": "Levitate",
+          "nature": "Bold",
+          "level": 50,
+          "moves": [
+            "Calm Mind",
+            "Recover",
+            "Dragon Pulse",
+            "Stored Power"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spe": 2
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Psychic"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 80,
+            "def": 90,
+            "spa": 110,
+            "spd": 130,
+            "spe": 110
+          },
+          "role_tags": [
+            "mega",
+            "setup",
+            "bulky"
+          ],
+          "is_curated": true
+        }
+      ]
+    },
+    {
+      "name": "Mega Charizard Y Sun",
+      "archetype": "sun_offense",
+      "notes": "Drought Sun offense pairing Mega Charizard Y with Chlorophyll Venusaur & Heatran.",
+      "pokemon": [
+        {
+          "set_id": "charizard-charizarditey",
+          "species": "Charizard",
+          "item": "Charizardite Y",
+          "ability": "Blaze",
+          "nature": "Timid",
+          "level": 50,
+          "moves": [
+            "Overheat",
+            "Hurricane",
+            "Dragon Pulse",
+            "Fire Blast"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Fire",
+            "Flying"
+          ],
+          "base_stats": {
+            "hp": 78,
+            "atk": 104,
+            "def": 78,
+            "spa": 159,
+            "spd": 115,
+            "spe": 100
+          },
+          "role_tags": [
+            "mega",
+            "special",
+            "fast",
+            "sweeper"
+          ],
+          "is_curated": false
+        },
+        {
+          "set_id": "venusaur-venusaurite",
+          "species": "Venusaur",
+          "item": "Venusaurite",
+          "ability": "Overgrow",
+          "nature": "Timid",
+          "level": 50,
+          "moves": [
+            "Leaf Storm",
+            "Sludge Wave",
+            "Earth Power",
+            "Energy Ball"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Grass",
+            "Poison"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 100,
+            "def": 123,
+            "spa": 122,
+            "spd": 120,
+            "spe": 80
+          },
+          "role_tags": [
+            "mega",
+            "special",
+            "fast",
+            "sweeper"
+          ],
+          "is_curated": false
+        },
+        {
+          "set_id": "heatran-balloon",
+          "species": "Heatran",
+          "item": "Air Balloon",
+          "ability": "Flash Fire",
+          "nature": "Timid",
+          "level": 50,
+          "moves": [
+            "Magma Storm",
+            "Earth Power",
+            "Stealth Rock",
+            "Taunt"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Fire",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 91,
+            "atk": 90,
+            "def": 106,
+            "spa": 130,
+            "spd": 106,
+            "spe": 77
+          },
+          "role_tags": [
+            "special_attacker",
+            "hazard_setter",
+            "lead"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "torkoal-auto-wall",
+          "species": "Torkoal",
+          "item": "Leftovers",
+          "ability": "Drought",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Rest",
+            "Stealth Rock",
+            "Protect",
+            "Flare Blitz"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Fire"
+          ],
+          "base_stats": {
+            "hp": 70,
+            "atk": 85,
+            "def": 140,
+            "spa": 85,
+            "spd": 70,
+            "spe": 20
+          },
+          "role_tags": [
+            "wall",
+            "support"
+          ],
+          "is_curated": false
+        },
+        {
+          "set_id": "garchomp-sash",
+          "species": "Garchomp",
+          "item": "Focus Sash",
+          "ability": "Rough Skin",
+          "nature": "Jolly",
+          "level": 50,
+          "moves": [
+            "Earthquake",
+            "Scale Shot",
+            "Stealth Rock",
+            "Swords Dance"
+          ],
+          "sp": {
+            "atk": 32,
+            "spd": 2,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Dragon",
+            "Ground"
+          ],
+          "base_stats": {
+            "hp": 108,
+            "atk": 130,
+            "def": 95,
+            "spa": 80,
+            "spd": 85,
+            "spe": 102
+          },
+          "role_tags": [
+            "physical_attacker",
+            "lead",
+            "hazard_setter"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "kingambit-blackglasses",
+          "species": "Kingambit",
+          "item": "Black Glasses",
+          "ability": "Supreme Overlord",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Kowtow Cleave",
+            "Sucker Punch",
+            "Iron Head",
+            "Swords Dance"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Dark",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 100,
+            "atk": 135,
+            "def": 120,
+            "spa": 60,
+            "spd": 85,
+            "spe": 50
+          },
+          "role_tags": [
+            "physical_attacker",
+            "priority",
+            "late_game"
+          ],
+          "is_curated": true
+        }
+      ]
+    },
+    {
+      "name": "Trick Room Bulky Offense",
+      "archetype": "trick_room",
+      "notes": "Trick Room setters + slow heavy hitters to punish fast hyper-offense teams.",
+      "pokemon": [
+        {
+          "set_id": "hatterene-auto-special",
+          "species": "Hatterene",
+          "item": "Sitrus Berry",
+          "ability": "Magic Bounce",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Psychic",
+            "Dazzling Gleam",
+            "Dark Pulse",
+            "Agility"
+          ],
+          "sp": {
+            "hp": 32,
+            "spa": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Psychic",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 57,
+            "atk": 90,
+            "def": 95,
+            "spa": 136,
+            "spd": 103,
+            "spe": 29
+          },
+          "role_tags": [
+            "special",
+            "bulky"
+          ],
+          "is_curated": false
+        },
+        {
+          "set_id": "mawile-mega",
+          "species": "Mawile",
+          "item": "Mawilite",
+          "ability": "Intimidate",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Play Rough",
+            "Iron Head",
+            "Sucker Punch",
+            "Swords Dance"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Steel",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 50,
+            "atk": 85,
+            "def": 85,
+            "spa": 55,
+            "spd": 55,
+            "spe": 50
+          },
+          "role_tags": [
+            "mega",
+            "physical_attacker",
+            "priority"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "torkoal-auto-wall",
+          "species": "Torkoal",
+          "item": "Leftovers",
+          "ability": "Drought",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Rest",
+            "Stealth Rock",
+            "Protect",
+            "Flare Blitz"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Fire"
+          ],
+          "base_stats": {
+            "hp": 70,
+            "atk": 85,
+            "def": 140,
+            "spa": 85,
+            "spd": 70,
+            "spe": 20
+          },
+          "role_tags": [
+            "wall",
+            "support"
+          ],
+          "is_curated": false
+        },
+        {
+          "set_id": "dondozo-leftovers",
+          "species": "Dondozo",
+          "item": "Life Orb",
+          "ability": "Unaware",
+          "nature": "Impish",
+          "level": 50,
+          "moves": [
+            "Wave Crash",
+            "Body Press",
+            "Rest",
+            "Sleep Talk"
+          ],
+          "sp": {
+            "hp": 32,
+            "def": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Water"
+          ],
+          "base_stats": {
+            "hp": 150,
+            "atk": 100,
+            "def": 115,
+            "spa": 65,
+            "spd": 65,
+            "spe": 35
+          },
+          "role_tags": [
+            "physical_wall",
+            "unaware",
+            "bulky"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "kingambit-blackglasses",
+          "species": "Kingambit",
+          "item": "Black Glasses",
+          "ability": "Supreme Overlord",
+          "nature": "Adamant",
+          "level": 50,
+          "moves": [
+            "Kowtow Cleave",
+            "Sucker Punch",
+            "Iron Head",
+            "Swords Dance"
+          ],
+          "sp": {
+            "hp": 32,
+            "atk": 32,
+            "spd": 2
+          },
+          "ivs": {},
+          "types": [
+            "Dark",
+            "Steel"
+          ],
+          "base_stats": {
+            "hp": 100,
+            "atk": 135,
+            "def": 120,
+            "spa": 60,
+            "spd": 85,
+            "spe": 50
+          },
+          "role_tags": [
+            "physical_attacker",
+            "priority",
+            "late_game"
+          ],
+          "is_curated": true
+        },
+        {
+          "set_id": "primarina-specs",
+          "species": "Primarina",
+          "item": "Choice Specs",
+          "ability": "Liquid Voice",
+          "nature": "Modest",
+          "level": 50,
+          "moves": [
+            "Hyper Voice",
+            "Moonblast",
+            "Psychic",
+            "Energy Ball"
+          ],
+          "sp": {
+            "hp": 2,
+            "spa": 32,
+            "spe": 32
+          },
+          "ivs": {},
+          "types": [
+            "Water",
+            "Fairy"
+          ],
+          "base_stats": {
+            "hp": 80,
+            "atk": 74,
+            "def": 74,
+            "spa": 126,
+            "spd": 116,
+            "spe": 60
+          },
+          "role_tags": [
+            "special_attacker",
+            "wallbreaker",
             "choice"
           ],
           "is_curated": true

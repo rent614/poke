@@ -44,6 +44,8 @@ const BAD_MOVES = new Set([
   "bounce", "phantomforce", "shadowforce", "skullbash", "razorwind", "futureSight", "futuresight",
   "thrash", "petaldance", "bide", "counter", "mirrorcoat", "metalburst", "endeavor", "flail", "reversal",
   "fissure", "sheercold", "guillotine", "horndrill", "present", "snore", "uproar", "spitup", "finalgambit",
+  "steelroller", "burnup", "doubleshock", "meteorbeam", "electroshot", "iceburn", "freezeshock", "geomancy",
+  "naturalgift", "fling", "nightmare", "swallow", "stockpile",
   "foulplay", // handled separately for walls
 ]);
 
@@ -716,6 +718,58 @@ const EXTRA_BENCHMARK_SPECS = [
       { species: "Kingambit" },
       { species: "Gholdengo" },
       { species: "Golisopod", item: "Choice Band" },
+    ],
+  },
+  {
+    name: "Mega Mawile Priority SFD",
+    archetype: "ranked_priority_offense",
+    notes: "Steel-Fairy-Dragon priority hyper offense discovered in early meta runs (with Mega Mawile).",
+    picks: [
+      { species: "Mawile", item: "Mawilite" },
+      { species: "Garchomp", item: "Choice Scarf" },
+      { species: "Gholdengo", item: "Shuca Berry" },
+      { species: "Kingambit", item: "Black Glasses" },
+      { species: "Primarina", item: "Assault Vest" },
+      { species: "Dragonite", item: "Choice Band" },
+    ],
+  },
+  {
+    name: "Unaware Stall & Hazards",
+    archetype: "stall_hazards",
+    notes: "Hard defensive stall core with Unaware walls, recovery, and entry hazards.",
+    picks: [
+      { species: "Dondozo", item: "Leftovers" },
+      { species: "Skeledirge", item: "Sitrus Berry" },
+      { species: "Corviknight", item: "Rocky Helmet" },
+      { species: "Hippowdon", item: "Lum Berry" },
+      { species: "Toxapex" },
+      { species: "Latias", item: "Latiasite" },
+    ],
+  },
+  {
+    name: "Mega Charizard Y Sun",
+    archetype: "sun_offense",
+    notes: "Drought Sun offense pairing Mega Charizard Y with Chlorophyll Venusaur & Heatran.",
+    picks: [
+      { species: "Charizard", item: "Charizardite Y" },
+      { species: "Venusaur" },
+      { species: "Heatran", item: "Air Balloon" },
+      { species: "Torkoal" },
+      { species: "Garchomp", item: "Focus Sash" },
+      { species: "Kingambit", item: "Black Glasses" },
+    ],
+  },
+  {
+    name: "Trick Room Bulky Offense",
+    archetype: "trick_room",
+    notes: "Trick Room setters + slow heavy hitters to punish fast hyper-offense teams.",
+    picks: [
+      { species: "Hatterene" },
+      { species: "Mawile", item: "Mawilite" },
+      { species: "Torkoal" },
+      { species: "Dondozo", item: "Leftovers" },
+      { species: "Kingambit", item: "Black Glasses" },
+      { species: "Primarina", item: "Choice Specs" },
     ],
   },
 ];

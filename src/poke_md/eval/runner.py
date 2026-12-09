@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Callable, Optional, Sequence
 
 from poke_md.showdown.bridge import BattleResult, ShowdownBridge
@@ -25,6 +25,7 @@ class MatchupStats:
     ties: int
     errors: int
     avg_turns: float
+    p1_slot_picks: dict[str, int] = field(default_factory=dict)
 
     @property
     def p1_winrate(self) -> float:
@@ -128,6 +129,7 @@ def evaluate_matchup(
     ties = 0
     errors = 0
     total_turns = 0
+    p1_slot_picks: dict[str, int] = {}
 
     workers = max(1, min(num_workers, n_games))
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -142,6 +144,9 @@ def evaluate_matchup(
             if res.error:
                 errors += 1
                 continue
+            brought = res.p2_brought if swapped else res.p1_brought
+            for sp in brought:
+                p1_slot_picks[sp] = p1_slot_picks.get(sp, 0) + 1
             if res.winner_side is None:
                 ties += 1
             elif (res.winner_side == "p1" and not swapped) or (res.winner_side == "p2" and swapped):
@@ -160,6 +165,7 @@ def evaluate_matchup(
         ties=ties,
         errors=errors,
         avg_turns=avg_turns,
+        p1_slot_picks=p1_slot_picks,
     )
 
 
