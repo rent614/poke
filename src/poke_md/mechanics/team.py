@@ -382,3 +382,15 @@ def save_team_paste(team: Team, path: Union[str, Path]) -> None:
     out = Path(path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(team.to_showdown_paste(), encoding="utf-8")
+
+
+def load_species_pools(path: Union[str, Path]) -> Dict[str, Dict[str, List[str]]]:
+    """Load per-species viable move/item/nature pools from a pool JSON file.
+
+    Returns ``data["species_pools"]`` keyed by normalized species id
+    (e.g. ``"heatran"``, ``"rotomwash"``), each with ``viable_moves``,
+    ``viable_items`` and ``viable_natures`` lists. Returns ``{}`` if the key is absent.
+    """
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    pools = data.get("species_pools", {}) if isinstance(data, dict) else {}
+    return pools if isinstance(pools, dict) else {}

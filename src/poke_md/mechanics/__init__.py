@@ -20,6 +20,7 @@ from .team import (
     Team,
     base_species,
     load_meta_pool,
+    load_species_pools,
     save_team_paste,
 )
 from .type_chart import TYPE_CHART, TYPES, normalize_type, type_effectiveness
@@ -39,6 +40,7 @@ __all__ = [
     "calc_lv50_stats",
     "ev_to_sp",
     "load_meta_pool",
+    "load_species_pools",
     "normalize_type",
     "save_team_paste",
     "sp_spread_to_ev_dict",

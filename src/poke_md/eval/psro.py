@@ -61,6 +61,7 @@ class PSROCoEvolver:
         games_per_benchmark: int = 4,
         num_workers: int = 4,
         seed: int = 42,
+        species_pools: Optional[dict[str, dict[str, Any]]] = None,
         matchup_evaluator: Optional[MatchupEvalFn] = None,
     ) -> None:
         self.bridge = bridge
@@ -70,6 +71,7 @@ class PSROCoEvolver:
         self.games_per_benchmark = games_per_benchmark
         self.num_workers = num_workers
         self.seed = seed
+        self.species_pools = species_pools
         self._matchup_evaluator = matchup_evaluator
 
         if agent_factory is not None:
@@ -136,6 +138,7 @@ class PSROCoEvolver:
             games_per_benchmark=self.games_per_benchmark,
             num_workers=self.num_workers,
             seed=self.seed + self.round_idx * 101,
+            species_pools=self.species_pools,
             matchup_evaluator=self._matchup_evaluator,
         )
         ranked = builder.run(generations=generations, checkpoint_path=ckpt_file, verbose=verbose)

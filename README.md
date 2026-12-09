@@ -31,8 +31,8 @@ Showdown 側の Reg M-D バリデータ（`config/formats.ts`）で実際に合�
 poke/
 ├── src/poke_md/            # Python パッケージ
 │   ├── config.py           # ProjectConfig（Colab / ローカルのパスと format ID 検出）
-│   ├── mechanics/team.py   # load_meta_pool, save_team_paste
-│   ├── showdown/bridge.py  # ShowdownBridge（validate_team / run_battle）
+│   ├── mechanics/team.py   # load_meta_pool, load_species_pools, save_team_paste
+│   ├── showdown/bridge.py  # ShowdownBridge（validate_team / run_battle、永続 Node ワーカー経由）
 │   ├── agents/             # RandomAgent, HeuristicAgent, OpponentBeliefTracker
 │   ├── eval/
 │   │   ├── runner.py       # evaluate_matchup / evaluate_pool_matrix（勝率評価）
@@ -49,6 +49,7 @@ poke/
 ├── data/reg_md_meta_pool.json   # 厳選候補セット（37）とベンチマーク構築（POOL_MODE="curated"）
 ├── data/reg_md_full_dex_pool.json  # Reg M-D 全約337種・400+ セット + ベンチマーク約10構築（POOL_MODE="full_dex"）
 ├── scripts/setup_showdown.sh    # Showdown の clone + build
+├── scripts/battle_worker.mjs    # 永続 Node バトルワーカー（対戦・pack_team・validate_team を 5〜10 倍高速化）
 ├── scripts/generate_full_dex_pool.mjs  # full_dex プールを live Showdown で検証しつつ生成
 ├── notebooks/
 │   ├── 01_colab_setup_and_benchmark.ipynb
@@ -149,9 +150,48 @@ builder.top_performing_sets(min_trials=2, top_k=20)  # 高勝率セット（is_c
 | `SAMPLING_MODE`（02 のみ） | `"ucb"`（既定） / `"uniform"` | UCB1 バンディットによる全337種・マイナーポケモン発掘 / 一様サンプリング |
 | `VALIDATE_CANDIDATES` | `False`（既定） / `True` | 候補セットの全件検証（Colab CPU で約60秒）。full_dex は事前検証済みなので、Showdown 更新後やプール編集時だけ `True`。ベンチマーク構築と出力する上位構築は常に検証 |
 
+### 技 / 持ち物 / 性格 / SP の微調整ミューテーション（`species_pools`）
+
+`data/reg_md_full_dex_pool.json` にはトップレベルの `species_pools`（任意）として、正規化した種族 ID
+（例: `"heatran"`, `"rotomwash"`）ごとの候補プールを収録しています。
+
+- `viable_moves`: その種族が Reg M-D で使える競技向けの技（10〜16 個）
+- `viable_items`: 合法な Champions 持ち物（メガストーンがあればそれも含む）
+- `viable_natures`: 競技向けの性格
+
+`EvolutionaryTeamBuilder` に渡すと、ポケモンの入れ替えに加えて **技 1 枠の入れ替え・持ち物・性格・SP 配分** を
+個体単位で自由に微調整し、環境メタに刺さる技や持ち物を発掘します。アイテムクローズ（持ち物の重複禁止）・メガ 1 体まで・
+とつげきチョッキ持ちに変化技を入れない、といった制約はミューテーション後も常に守られます。
+
+```python
+from poke_md.mechanics.team import load_meta_pool, load_species_pools
+
+candidate_sets, benchmark_teams = load_meta_pool(config.full_dex_pool_path)
+species_pools = load_species_pools(config.full_dex_pool_path)  # キーが無ければ {}
+builder = EvolutionaryTeamBuilder(bridge, candidate_sets, benchmark_teams,
+                                  species_pools=species_pools,
+                                  mutate_moves=True, mutate_item=True,
+                                  mutate_nature=True, mutate_sp=True)
+psro = PSROCoEvolver(bridge, candidate_sets, initial_meta_teams=benchmark_teams,
+                     species_pools=species_pools)  # PSRO 内の進化探索にもそのまま転送
+```
+
+ノートブック 02 では設定セルの `MUTATE_MOVES` / `MUTATE_ITEM` / `MUTATE_NATURE` / `MUTATE_SP` で個別にオン・オフできます
+（04 は `species_pools` を `PSROCoEvolver` に渡します）。
+
 02 ノートブックの「5-3. 発掘された高勝率ポケモン」で `top_performing_sets()` の結果を表として表示し、厳選プール外のダークホースを強調します。
 
 `benchmark_teams` の要素がそのまま `evaluate_matchup` に渡せない形式の場合は、ノートブック内の `as_paste()` ヘルパーのように Showdown のチームペースト文字列へ変換してください。
+
+### 永続 Node バトルワーカー（`scripts/battle_worker.mjs`）
+
+`ShowdownBridge(..., use_persistent_worker=True)`（既定）は、Showdown を読み込んだ Node プロセスを起動したまま再利用し、
+対戦・`pack_team`・`validate_team` をそのワーカー経由で実行します。1 戦ごとに Node を起動し直すコストがなくなるため、
+Colab CPU・ローカル Mac ともに約 5〜10 倍速くなります（目安。環境によって差があります）。
+使い終わったら `bridge.close()` でワーカーを終了してください。
+
+ノートブック 02 / 04 では `config.num_workers = max(2, os.cpu_count() or 2)` とし、2 コアの Colab CPU でも
+2 本のワーカーで並列に対戦させます。
 
 ## Phase 3: 強化学習（`poke_md.rl`）
 

@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Optional, Sequence
 
 from poke_md.agents.base import BattleAgent
+from poke_md.agents.belief import lookup_move_info
 from poke_md.agents.heuristic_agent import HeuristicAgent
 from poke_md.eval.runner import MatchupStats, evaluate_matchup
 from poke_md.mechanics.sp import MAX_SP_PER_STAT, MAX_TOTAL_SP, STATS
@@ -21,6 +22,35 @@ from poke_md.showdown.protocol import normalize_id
 
 def _base_species_key(species: str) -> str:
     return normalize_id(species.split("-")[0])
+
+
+_EXTRA_STATUS_MOVES = frozenset(
+    {
+        "stealthrock", "spikes", "toxicspikes", "stickyweb", "defog", "haze",
+        "recover", "roost", "slackoff", "softboiled", "rest", "wish", "moonlight",
+        "morningsun", "synthesis", "shoreup", "milkdrink", "strengthsap", "painsplit",
+        "swordsdance", "dragondance", "nastyplot", "calmmind", "quiverdance", "bulkup",
+        "irondefense", "agility", "coil", "shellsmash", "bellydrum", "curse", "workup",
+        "willowisp", "thunderwave", "toxic", "spore", "yawn", "glare", "taunt", "encore",
+        "trick", "switcheroo", "partingshot", "whirlwind", "roar", "substitute", "protect",
+        "reflect", "lightscreen", "auroraveil", "tailwind", "trickroom", "leechseed",
+        "sleeptalk", "destinybond", "teleport", "chillyreception", "batonpass", "tidyup",
+    }
+)
+
+
+def _is_status_move(move_name: str) -> bool:
+    key = normalize_id(move_name)
+    if key in _EXTRA_STATUS_MOVES:
+        return True
+    return lookup_move_info(move_name).category == "Status"
+
+
+def _is_mega_stone_name(item: str) -> bool:
+    low = item.strip().lower()
+    if not low or low == "eviolite":
+        return False
+    return low.endswith("ite") or low.endswith("ite x") or low.endswith("ite y") or low.endswith("ite z")
 
 
 @dataclass
@@ -62,6 +92,10 @@ class EvolutionaryTeamBuilder:
         elite_count: int = 3,
         mutation_rate: float = 0.4,
         mutate_sp: bool = True,
+        mutate_moves: bool = True,
+        mutate_item: bool = True,
+        mutate_nature: bool = True,
+        species_pools: Optional[dict[str, dict[str, Any]]] = None,
         max_megas_per_team: int = 1,
         sampling_mode: str = "ucb",
         ucb_c: float = 0.45,
@@ -77,6 +111,12 @@ class EvolutionaryTeamBuilder:
         self.elite_count = max(1, min(elite_count, self.population_size // 2))
         self.mutation_rate = mutation_rate
         self.mutate_sp = mutate_sp
+        self.mutate_moves = mutate_moves
+        self.mutate_item = mutate_item
+        self.mutate_nature = mutate_nature
+        self.species_pools: dict[str, dict[str, Any]] = {
+            normalize_id(k): v for k, v in (species_pools or {}).items()
+        }
         self.max_megas_per_team = max_megas_per_team
         self.sampling_mode = sampling_mode
         self.ucb_c = ucb_c
@@ -245,19 +285,110 @@ class EvolutionaryTeamBuilder:
                 chosen.append(copy.deepcopy(mon))
         return self._fill_team(chosen, name=child_name)
 
+    def _lookup_species_pool(self, species: str) -> Optional[dict[str, Any]]:
+        if not self.species_pools:
+            return None
+        exact = self.species_pools.get(normalize_id(species))
+        if exact:
+            return exact
+        return self.species_pools.get(_base_species_key(species))
+
+    def _mutate_move_slot(self, pset: PokemonSet) -> bool:
+        pool = self._lookup_species_pool(pset.species)
+        if not pool or not pset.moves:
+            return False
+        viable_moves = list(pool.get("viable_moves", []))
+        existing_ids = {normalize_id(m) for m in pset.moves}
+        is_av = normalize_id(pset.item) == "assaultvest"
+        candidates = [
+            m for m in viable_moves
+            if normalize_id(m) not in existing_ids and (not is_av or not _is_status_move(m))
+        ]
+        if not candidates:
+            return False
+        slot_idx = self._rng.randrange(len(pset.moves))
+        pset.moves[slot_idx] = self._rng.choice(candidates)
+        return True
+
+    def _mutate_item_slot(self, pset: PokemonSet, team_mons: Sequence[PokemonSet]) -> bool:
+        pool = self._lookup_species_pool(pset.species)
+        if not pool:
+            return False
+        viable_items = list(pool.get("viable_items", []))
+        other_items = {normalize_id(m.item) for m in team_mons if m is not pset and m.item}
+        other_megas = sum(1 for m in team_mons if m is not pset and m.is_mega_stone_holder())
+        has_status = any(_is_status_move(mv) for mv in pset.moves)
+        cur_item_id = normalize_id(pset.item)
+
+        candidates = []
+        for it in viable_items:
+            it_id = normalize_id(it)
+            if not it_id or it_id == cur_item_id or it_id in other_items:
+                continue
+            if _is_mega_stone_name(it) and other_megas >= self.max_megas_per_team:
+                continue
+            if it_id == "assaultvest" and has_status:
+                continue
+            candidates.append(it)
+
+        if not candidates:
+            return False
+        pset.item = self._rng.choice(candidates)
+        return True
+
+    def _mutate_nature_slot(self, pset: PokemonSet) -> bool:
+        pool = self._lookup_species_pool(pset.species)
+        if not pool:
+            return False
+        cur = pset.nature.lower()
+        candidates = [n for n in pool.get("viable_natures", []) if n.lower() != cur]
+        if not candidates:
+            return False
+        pset.nature = self._rng.choice(candidates)
+        return True
+
+    def _apply_fine_tune_mutations(self, team: Team) -> None:
+        """Apply move / item / nature / SP mutations on 1-2 slots, preserving Reg M-D legality."""
+        if not team.pokemon:
+            return
+        target_indices = self._rng.sample(range(len(team.pokemon)), k=min(2, len(team.pokemon)))
+        for idx in target_indices:
+            mon = team.pokemon[idx]
+            snapshot = copy.deepcopy(mon)
+            changed = False
+            if self.mutate_moves and self._rng.random() < 0.6:
+                changed = self._mutate_move_slot(mon) or changed
+            if self.mutate_item and self._rng.random() < 0.45:
+                changed = self._mutate_item_slot(mon, team.pokemon) or changed
+            if self.mutate_nature and self._rng.random() < 0.35:
+                changed = self._mutate_nature_slot(mon) or changed
+            if self.mutate_sp and self._rng.random() < 0.55:
+                self._mutate_sp_spread(mon)
+                changed = True
+
+            # Verify live Showdown legality if bridge is available (ultra-fast via persistent worker)
+            if changed and self.bridge is not None:
+                try:
+                    ok, _ = self.bridge.validate_single_set(mon.to_showdown_paste())
+                    if not ok:
+                        team.pokemon[idx] = snapshot
+                except Exception:
+                    pass
+
     def mutate(self, team: Team, name: str) -> Team:
         mons = [copy.deepcopy(m) for m in team.pokemon]
-        # Structural mutation: replace 1 or 2 Pokemon
-        n_replace = 2 if self._rng.random() < 0.25 else 1
-        drop_indices = set(self._rng.sample(range(len(mons)), k=min(n_replace, len(mons))))
-        kept = [m for idx, m in enumerate(mons) if idx not in drop_indices]
-        mutated = self._fill_team(kept, name=name)
+        has_fine_tuning = bool(self.species_pools) and (self.mutate_moves or self.mutate_item or self.mutate_nature)
 
-        # Optional SP spread fine-tuning on 1 random slot
-        if self.mutate_sp and self._rng.random() < 0.5:
-            target_mon = self._rng.choice(mutated.pokemon)
-            self._mutate_sp_spread(target_mon)
+        # If fine-tuning is enabled, sometimes keep all 6 species and purely optimize moves/items/natures/SP
+        if has_fine_tuning and self._rng.random() < 0.4:
+            mutated = Team(name=name, pokemon=mons, archetype="evolved")
+        else:
+            n_replace = 2 if self._rng.random() < 0.25 else 1
+            drop_indices = set(self._rng.sample(range(len(mons)), k=min(n_replace, len(mons))))
+            kept = [m for idx, m in enumerate(mons) if idx not in drop_indices]
+            mutated = self._fill_team(kept, name=name)
 
+        self._apply_fine_tune_mutations(mutated)
         return mutated
 
     # ------------------------------------------------------------------

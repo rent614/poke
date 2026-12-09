@@ -420,11 +420,87 @@ for (const s of curated.candidate_sets) {
   }
 }
 
+function buildSpeciesPool(species, allMoves) {
+  const bs = species.baseStats;
+  const types = species.types;
+  const moveScores = new Map();
+
+  for (const mv of allMoves) {
+    if (BAD_MOVES.has(mv.id)) continue;
+    let sc = 0;
+    if (mv.category === "Physical") {
+      sc = scoreAttackMove(mv, types, "Physical") * (bs.atk >= bs.spa - 15 ? 1.0 : 0.45);
+    } else if (mv.category === "Special") {
+      sc = scoreAttackMove(mv, types, "Special") * (bs.spa >= bs.atk - 15 ? 1.0 : 0.45);
+    } else {
+      // Status moves: reward genuinely competitive utility moves
+      if (RECOVERY.has(mv.id)) sc = 115;
+      else if (HAZARDS.has(mv.id)) sc = 110;
+      else if (PIVOT.has(mv.id)) sc = 108;
+      else if (SETUP_PHYS.has(mv.id) && bs.atk >= bs.spa - 10) sc = 112;
+      else if (SETUP_SPEC.has(mv.id) && bs.spa >= bs.atk - 10) sc = 112;
+      else if (STATUS_GOOD.has(mv.id)) sc = 95;
+    }
+    if (sc > 25) {
+      moveScores.set(mv.name, Math.max(moveScores.get(mv.name) || 0, sc));
+    }
+  }
+
+  const rankedMoves = [...moveScores.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 16)
+    .map(([name]) => name);
+
+  // Filter moves to only those accepted by Showdown for this species
+  const legalMoves = [];
+  const baseAbil = chooseAbility(species, bs.atk >= bs.spa ? "physical" : "special");
+  for (const mName of rankedMoves) {
+    const errs = validator.validateSet({
+      name: species.name,
+      species: species.name,
+      item: "",
+      ability: baseAbil,
+      moves: [mName],
+      level: 50,
+      evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+      ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 },
+      nature: "Hardy",
+    });
+    if (!errs || errs.length === 0) {
+      legalMoves.push(mName);
+    }
+  }
+
+  const megas = (MEGA_STONES_BY_BASE.get(species.id) || []).map((m) => m.itemName);
+  const itemCandidates = [
+    ...megas,
+    ...(bs.atk >= bs.spa
+      ? ["Choice Band", "Life Orb", "Focus Sash", "Choice Scarf", "Assault Vest", "Leftovers", "Rocky Helmet", "Sitrus Berry", "Weakness Policy", "Lum Berry"]
+      : ["Choice Specs", "Life Orb", "Focus Sash", "Choice Scarf", "Assault Vest", "Leftovers", "Rocky Helmet", "Sitrus Berry", "Weakness Policy", "Air Balloon"]),
+  ];
+  const viableItems = [...new Set(itemCandidates)].filter((it) => LEGAL_ITEMS.has(it) || megas.includes(it));
+
+  const viableNatures =
+    bs.atk >= bs.spa + 10
+      ? ["Jolly", "Adamant", "Impish", "Careful"]
+      : bs.spa >= bs.atk + 10
+        ? ["Timid", "Modest", "Bold", "Calm"]
+        : ["Jolly", "Adamant", "Timid", "Modest", "Impish", "Bold", "Careful", "Calm"];
+
+  return {
+    species: species.name,
+    viable_moves: legalMoves.slice(0, 15),
+    viable_items: viableItems,
+    viable_natures: viableNatures,
+  };
+}
+
 // 2. Synthesize competitive sets for ALL legal final-stage Reg M-D species (+ Mega forms!)
 let totalLegalSpecies = 0;
 let addedAutoSets = 0;
 let addedMegaSets = 0;
 const seenFunctionalFormes = new Set();
+const speciesPools = {};
 
 for (const sp of dex.species.all()) {
   if (!sp.exists || sp.battleOnly || sp.isCosmeticForme) continue;
@@ -458,6 +534,7 @@ for (const sp of dex.species.all()) {
 
   totalLegalSpecies++;
   const allMoves = getLearnsetMoves(sp);
+  speciesPools[sp.id] = buildSpeciesPool(sp, allMoves);
 
   // Add Mega Stone sets for every legal Mega Evolution this species has in Champions!
   const megas = MEGA_STONES_BY_BASE.get(sp.id) || [];
@@ -660,9 +737,11 @@ const output = {
     curated_sets: candidateSets.filter((s) => s.is_curated).length,
     auto_standard_sets: addedAutoSets,
     auto_mega_sets: addedMegaSets,
+    species_pools_count: Object.keys(speciesPools).length,
     benchmark_teams_count: benchmarkTeams.length,
   },
   candidate_sets: candidateSets,
+  species_pools: speciesPools,
   benchmark_teams: benchmarkTeams,
 };
 
