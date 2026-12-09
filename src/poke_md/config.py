@@ -110,6 +110,10 @@ class ProjectConfig:
         return self.data_dir / "reg_md_meta_pool.json"
 
     @property
+    def full_dex_pool_path(self) -> Path:
+        return self.data_dir / "reg_md_full_dex_pool.json"
+
+    @property
     def checkpoints_dir(self) -> Path:
         path = self.work_dir / "checkpoints"
         path.mkdir(parents=True, exist_ok=True)

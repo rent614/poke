@@ -46,8 +46,10 @@ poke/
 │   │   └── nn_agent.py       # NeuralBattleAgent（方策 + 1 手読み再ランク）
 │   └── advisor/
 │       └── ranked_advisor.py # RankedMatchAdvisor（選出・行動推奨）        [Phase 4]
-├── data/reg_md_meta_pool.json   # 候補セットとベンチマーク構築
+├── data/reg_md_meta_pool.json   # 厳選候補セット（37）とベンチマーク構築（POOL_MODE="curated"）
+├── data/reg_md_full_dex_pool.json  # Reg M-D 全約337種・400+ セット + ベンチマーク約10構築（POOL_MODE="full_dex"）
 ├── scripts/setup_showdown.sh    # Showdown の clone + build
+├── scripts/generate_full_dex_pool.mjs  # full_dex プールを live Showdown で検証しつつ生成
 ├── notebooks/
 │   ├── 01_colab_setup_and_benchmark.ipynb
 │   ├── 02_colab_team_optimizer.ipynb
@@ -114,6 +116,40 @@ stats = evaluate_matchup(
 )
 print(stats.p1_winrate, stats.avg_turns)
 ```
+
+### 全約337種プール（`full_dex`）と UCB1 バンディットによるマイナーポケモン発掘
+
+`data/reg_md_full_dex_pool.json` は Reg M-D で合法な **全約337種（マイナー・メガ含む）** の 400+ セットと、
+約10アーキタイプのベンチマーク構築を収録した候補プールです。`scripts/generate_full_dex_pool.mjs` が live Showdown の
+バリデータで 1 セットずつ検証しながら生成するので、Showdown 更新後は再生成してください。
+読み込みは厳選プールと同じ `load_meta_pool()` で行えます。
+
+```bash
+node scripts/generate_full_dex_pool.mjs   # data/reg_md_full_dex_pool.json を再生成
+```
+
+```python
+from poke_md.eval.teambuilder import EvolutionaryTeamBuilder
+
+candidate_sets, benchmark_teams = load_meta_pool(config.full_dex_pool_path)
+builder = EvolutionaryTeamBuilder(bridge, candidate_sets, benchmark_teams,
+                                  sampling_mode="ucb", ucb_c=0.45)  # "uniform" で一様サンプリング
+ranked = builder.run(generations=10)
+builder.top_performing_sets(min_trials=2, top_k=20)  # 高勝率セット（is_curated=False がダークホース）
+```
+
+`sampling_mode="ucb"`（既定）は UCB1 バンディットで候補セットを選ぶため、未試行のマイナーポケモンにも公平に試行枠を与えつつ、
+勝率の高いダークホースを自動で重点的に探索します。
+
+ノートブック 02 / 04 では設定セルで切り替えます。
+
+| 設定 | 値 | 内容 |
+|---|---|---|
+| `POOL_MODE` | `"full_dex"`（既定） / `"curated"` | 全約337種プール / 厳選37セット（full_dex が無ければ curated にフォールバック） |
+| `SAMPLING_MODE`（02 のみ） | `"ucb"`（既定） / `"uniform"` | UCB1 バンディットによる全337種・マイナーポケモン発掘 / 一様サンプリング |
+| `VALIDATE_CANDIDATES` | `False`（既定） / `True` | 候補セットの全件検証（Colab CPU で約60秒）。full_dex は事前検証済みなので、Showdown 更新後やプール編集時だけ `True`。ベンチマーク構築と出力する上位構築は常に検証 |
+
+02 ノートブックの「5-3. 発掘された高勝率ポケモン」で `top_performing_sets()` の結果を表として表示し、厳選プール外のダークホースを強調します。
 
 `benchmark_teams` の要素がそのまま `evaluate_matchup` に渡せない形式の場合は、ノートブック内の `as_paste()` ヘルパーのように Showdown のチームペースト文字列へ変換してください。
 
@@ -210,6 +246,6 @@ Showdown の Champions 実装は更新が速く、メタプール（`data/reg_md
 最新のバリデータで弾かれることがあります。
 
 - `notebooks/01_...` はすべての候補セット・ベンチマーク構築を `bridge.validate_team()` にかけ、不正なものをエラー付きで一覧表示します。
-- `notebooks/02_...` は不正なセットを自動で除外し、除外理由をレポートしてから最適化を始めます。
+- `notebooks/02_...` は不正なセットを自動で除外し、除外理由をレポートしてから最適化を始めます（候補セットの全件検証は `VALIDATE_CANDIDATES = True` のとき）。
 
-表示されたエラーに従って `data/reg_md_meta_pool.json` を修正してください。
+表示されたエラーに従って `data/reg_md_meta_pool.json` を修正するか、`node scripts/generate_full_dex_pool.mjs` で `data/reg_md_full_dex_pool.json` を再生成してください。

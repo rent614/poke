@@ -77,6 +77,37 @@ class TestEvolutionaryTeamBuilder(unittest.TestCase):
             gen4_results = builder_resumed.run(generations=4, checkpoint_path=ckpt, verbose=False)
             self.assertEqual(len(builder_resumed.history), 4)
             self.assertGreaterEqual(gen4_results[0].fitness, gen2_results[0].fitness - 1e-6)
+            self.assertGreater(builder_resumed.total_set_trials, 0)
+            top_sets = builder_resumed.top_performing_sets(min_trials=1, top_k=5)
+            self.assertGreater(len(top_sets), 0)
+            self.assertIn("mean_fitness", top_sets[0])
+
+    def test_full_dex_pool_ucb_discovery(self) -> None:
+        full_path = Path(__file__).resolve().parents[1] / "data" / "reg_md_full_dex_pool.json"
+        if not full_path.exists():
+            self.skipTest("data/reg_md_full_dex_pool.json not generated yet")
+
+        candidate_sets, benchmark_teams = load_meta_pool(full_path)
+        self.assertGreaterEqual(len(candidate_sets), 300)
+        self.assertGreaterEqual(len(benchmark_teams), 8)
+        for bteam in benchmark_teams:
+            self.assertEqual(bteam.validate_reg_md(), [], f"Invalid benchmark {bteam.name}")
+
+        builder = EvolutionaryTeamBuilder(
+            bridge=None,
+            candidate_sets=candidate_sets,
+            benchmark_teams=benchmark_teams[:4],
+            population_size=6,
+            games_per_benchmark=2,
+            sampling_mode="ucb",
+            seed=99,
+            matchup_evaluator=_mock_matchup_evaluator,
+        )
+        res = builder.run(generations=2, verbose=False)
+        self.assertEqual(len(res), 6)
+        for item in res:
+            self.assertEqual(item.team.validate_reg_md(), [])
+        self.assertGreater(len(builder.top_performing_sets(min_trials=1, top_k=10)), 0)
 
 
 if __name__ == "__main__":

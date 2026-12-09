@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import random
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -62,6 +63,8 @@ class EvolutionaryTeamBuilder:
         mutation_rate: float = 0.4,
         mutate_sp: bool = True,
         max_megas_per_team: int = 1,
+        sampling_mode: str = "ucb",
+        ucb_c: float = 0.45,
         matchup_evaluator: Optional[MatchupEvalFn] = None,
     ) -> None:
         self.bridge = bridge
@@ -75,6 +78,8 @@ class EvolutionaryTeamBuilder:
         self.mutation_rate = mutation_rate
         self.mutate_sp = mutate_sp
         self.max_megas_per_team = max_megas_per_team
+        self.sampling_mode = sampling_mode
+        self.ucb_c = ucb_c
         self._rng = random.Random(seed)
         self._matchup_evaluator = matchup_evaluator
 
@@ -86,6 +91,20 @@ class EvolutionaryTeamBuilder:
 
         self._benchmark_packed: dict[str, str] = {}
         self.history: list[dict[str, Any]] = []
+        self.total_set_trials: int = 0
+        self.set_stats: dict[str, dict[str, Any]] = {}
+        for idx, c in enumerate(self.candidate_sets):
+            sid = c.set_id or f"{normalize_id(c.species)}_{idx}"
+            if not c.set_id:
+                c.set_id = sid
+            self.set_stats[sid] = {
+                "set_id": sid,
+                "species": c.species,
+                "item": c.item,
+                "trials": 0,
+                "total_fitness": 0.0,
+                "is_curated": bool(getattr(c, "is_curated", False)),
+            }
 
     # ------------------------------------------------------------------
     # Team sampling, crossover, mutation (respecting Reg M-D rules)
@@ -104,10 +123,69 @@ class EvolutionaryTeamBuilder:
                 return False
         return True
 
+    def _ucb_score(self, sid: str) -> float:
+        st = self.set_stats.get(sid)
+        n_total = max(2, self.total_set_trials + 2)
+        if not st or st["trials"] <= 0:
+            # High exploration bonus so untested minor Pokemon get fair trials
+            return 0.55 + self.ucb_c * math.sqrt(math.log(n_total))
+        mean = st["total_fitness"] / st["trials"]
+        return mean + self.ucb_c * math.sqrt(math.log(n_total) / st["trials"])
+
+    def _record_bandit_feedback(self, evaluated: Sequence[EvaluatedTeam]) -> None:
+        for ev in evaluated:
+            for mon in ev.team.pokemon:
+                sid = mon.set_id or normalize_id(mon.species)
+                if sid not in self.set_stats:
+                    self.set_stats[sid] = {
+                        "set_id": sid,
+                        "species": mon.species,
+                        "item": mon.item,
+                        "trials": 0,
+                        "total_fitness": 0.0,
+                        "is_curated": bool(getattr(mon, "is_curated", False)),
+                    }
+                self.set_stats[sid]["trials"] += 1
+                self.set_stats[sid]["total_fitness"] += float(ev.fitness)
+                self.total_set_trials += 1
+
+    def top_performing_sets(self, min_trials: int = 2, top_k: int = 20) -> list[dict[str, Any]]:
+        """Return sets ranked by empirical mean team fitness (great for dark-horse discovery)."""
+        rows: list[dict[str, Any]] = []
+        for sid, st in self.set_stats.items():
+            if st["trials"] < min_trials:
+                continue
+            mean_fit = st["total_fitness"] / st["trials"]
+            rows.append(
+                {
+                    "set_id": sid,
+                    "species": st["species"],
+                    "item": st["item"],
+                    "trials": int(st["trials"]),
+                    "mean_fitness": round(mean_fit, 4),
+                    "ucb_score": round(self._ucb_score(sid), 4),
+                    "is_curated": bool(st.get("is_curated", False)),
+                }
+            )
+        rows.sort(key=lambda r: (r["mean_fitness"], r["trials"]), reverse=True)
+        return rows[: max(1, top_k)]
+
+    def _ordered_candidate_pool(self) -> list[PokemonSet]:
+        pool = list(self.candidate_sets)
+        if self.sampling_mode != "ucb":
+            self._rng.shuffle(pool)
+            return pool
+        # Noisy UCB1 ordering: mixes strong empirical performers with untested dark horses
+        scored = [
+            (self._ucb_score(c.set_id) + self._rng.gauss(0.0, 0.14), c)
+            for c in pool
+        ]
+        scored.sort(key=lambda item: item[0], reverse=True)
+        return [c for _, c in scored]
+
     def _fill_team(self, base_mons: list[PokemonSet], name: str) -> Team:
         chosen = [copy.deepcopy(m) for m in base_mons]
-        pool = list(self.candidate_sets)
-        self._rng.shuffle(pool)
+        pool = self._ordered_candidate_pool()
 
         # Pass 1: enforce mega cap (<= 1 mega stone per team)
         for cand in pool:
@@ -252,6 +330,9 @@ class EvolutionaryTeamBuilder:
             "seed": self.seed,
             "population_size": self.population_size,
             "games_per_benchmark": self.games_per_benchmark,
+            "sampling_mode": self.sampling_mode,
+            "total_set_trials": self.total_set_trials,
+            "set_stats": self.set_stats,
             "history": self.history,
             "evaluated": [item.to_dict() for item in evaluated],
         }
@@ -260,10 +341,14 @@ class EvolutionaryTeamBuilder:
         tmp_path.replace(checkpoint_path)
 
     @staticmethod
-    def _load_checkpoint(checkpoint_path: Path) -> tuple[int, list[Team], list[dict[str, Any]], list[EvaluatedTeam]]:
+    def _load_checkpoint(
+        checkpoint_path: Path,
+    ) -> tuple[int, list[Team], list[dict[str, Any]], list[EvaluatedTeam], dict[str, dict[str, Any]], int]:
         raw = json.loads(checkpoint_path.read_text(encoding="utf-8"))
         gen = int(raw.get("generation", -1))
         history = list(raw.get("history", []))
+        saved_stats = dict(raw.get("set_stats", {}))
+        total_trials = int(raw.get("total_set_trials", 0))
         evaluated: list[EvaluatedTeam] = []
         teams: list[Team] = []
         for entry in raw.get("evaluated", []):
@@ -290,7 +375,7 @@ class EvolutionaryTeamBuilder:
                     details=details,
                 )
             )
-        return gen, teams, history, evaluated
+        return gen, teams, history, evaluated, saved_stats, total_trials
 
     # ------------------------------------------------------------------
     # Main Evolutionary Loop
@@ -329,8 +414,11 @@ class EvolutionaryTeamBuilder:
         evaluated: list[EvaluatedTeam] = []
 
         if ckpt is not None and ckpt.exists():
-            saved_gen, _, saved_history, saved_eval = self._load_checkpoint(ckpt)
+            saved_gen, _, saved_history, saved_eval, saved_stats, saved_trials = self._load_checkpoint(ckpt)
             self.history = saved_history
+            if saved_stats:
+                self.set_stats.update(saved_stats)
+                self.total_set_trials = saved_trials
             evaluated = sorted(saved_eval, key=lambda x: x.fitness, reverse=True)
             start_gen = saved_gen + 1
             if verbose:
@@ -350,6 +438,7 @@ class EvolutionaryTeamBuilder:
                 for idx, team in enumerate(population)
             ]
             evaluated.sort(key=lambda x: x.fitness, reverse=True)
+            self._record_bandit_feedback(evaluated)
 
             best = evaluated[0]
             avg_fit = sum(e.fitness for e in evaluated) / len(evaluated)

@@ -90,6 +90,7 @@ class PokemonSet:
     types: List[str] = field(default_factory=list)
     base_stats: Dict[str, int] = field(default_factory=dict)
     set_id: str = ""
+    is_curated: bool = False
 
     # ------------------------------------------------------------------ helpers
     def is_mega_stone_holder(self) -> bool:
@@ -156,6 +157,7 @@ class PokemonSet:
             "types": list(self.types),
             "base_stats": dict(self.base_stats),
             "role_tags": list(self.role_tags),
+            "is_curated": self.is_curated,
         }
 
     @classmethod
