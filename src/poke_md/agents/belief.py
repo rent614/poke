@@ -227,7 +227,26 @@ FALLBACK_SPECIES_TYPES: dict[str, list[str]] = {
     "archaludon": ["Steel", "Dragon"],
     "garchomp": ["Dragon", "Ground"],
     "garchompmega": ["Dragon", "Ground"],
-    "garchompmegaz": ["Dragon", "Ground"],
+    "garchompmegaz": ["Dragon"],
+    "charizard": ["Fire", "Flying"],
+    "charizardmegax": ["Fire", "Dragon"],
+    "charizardmegay": ["Fire", "Flying"],
+    "gyarados": ["Water", "Flying"],
+    "gyaradosmega": ["Water", "Dark"],
+    "altaria": ["Dragon", "Flying"],
+    "altariamega": ["Dragon", "Fairy"],
+    "ampharos": ["Electric"],
+    "ampharosmega": ["Electric", "Dragon"],
+    "sceptile": ["Grass"],
+    "sceptilemega": ["Grass", "Dragon"],
+    "lopunny": ["Normal"],
+    "lopunnymega": ["Normal", "Fighting"],
+    "aggron": ["Steel", "Rock"],
+    "aggronmega": ["Steel"],
+    "audino": ["Normal"],
+    "audinomega": ["Normal", "Fairy"],
+    "pinsir": ["Bug"],
+    "pinsirmega": ["Bug", "Flying"],
     "hippowdon": ["Ground"],
     "mawile": ["Steel", "Fairy"],
     "mawilemega": ["Steel", "Fairy"],
@@ -263,7 +282,10 @@ class OpponentBeliefTracker:
             for pset in meta_sets:
                 key = normalize_id(pset.species)
                 self._by_species.setdefault(key, []).append(pset)
-                if pset.types:
+                # Never overwrite base species types with a Mega-stone set's post-Mega typing
+                if pset.types and not pset.is_mega_stone_holder():
+                    self._species_types[key] = list(pset.types)
+                elif pset.types and key not in self._species_types and not pset.is_mega_stone_holder():
                     self._species_types[key] = list(pset.types)
 
     def get_types(self, species: str) -> list[str]:

@@ -349,10 +349,17 @@ function buildSynthesizedSet(species, allMoves, overrideMega = null) {
   const moves = pickMovesForRole(allMoves, types, role, bs);
   if (moves.length === 0) return null;
 
-  // Ensure Assault Vest never holds Status moves
+  // Ensure Assault Vest never holds Status moves, and Choice items never hold non-Trick Status moves
   if (item === "Assault Vest") {
     const hasStatus = moves.some((m) => dex.moves.get(m).category === "Status");
     if (hasStatus) item = firstLegalItem(["Sitrus Berry", "Leftovers", "Life Orb"]);
+  }
+  if (["Choice Band", "Choice Specs", "Choice Scarf"].includes(item)) {
+    const hasBadChoice = moves.some((m) => {
+      const dmv = dex.moves.get(m);
+      return dmv.category === "Status" && !["trick", "switcheroo"].includes(dmv.id);
+    });
+    if (hasBadChoice) item = firstLegalItem(["Life Orb", "Sitrus Berry", "Focus Sash"]);
   }
 
   const ability = chooseAbility(species, role);
@@ -370,8 +377,8 @@ function buildSynthesizedSet(species, allMoves, overrideMega = null) {
     moves,
     sp,
     ivs: {},
-    types: [...types],
-    base_stats: { ...bs },
+    types: [...species.types],
+    base_stats: { ...species.baseStats },
     role_tags: roleTags,
     is_curated: false,
   };
@@ -770,6 +777,136 @@ const EXTRA_BENCHMARK_SPECS = [
       { species: "Dondozo", item: "Leftovers" },
       { species: "Kingambit", item: "Black Glasses" },
       { species: "Primarina", item: "Choice Specs" },
+    ],
+  },
+  {
+    name: "Pelipper Rain Swift Swim",
+    archetype: "rain_offense",
+    notes: "Drizzle Rain offense with Basculegion, Archaludon, and Mega Swampert.",
+    picks: [
+      { species: "Pelipper" },
+      { species: "Swampert", item: "Swampertite" },
+      { species: "Basculegion" },
+      { species: "Archaludon", item: "Assault Vest" },
+      { species: "Rillaboom" },
+      { species: "Gholdengo" },
+    ],
+  },
+  {
+    name: "Alolan Ninetales Aurora Veil",
+    archetype: "veil_setup",
+    notes: "Snow Warning Aurora Veil enabling setup sweepers like Baxcalibur & Mega Salamence.",
+    picks: [
+      { species: "Ninetales-Alola" },
+      { species: "Baxcalibur" },
+      { species: "Salamence", item: "Salamencite" },
+      { species: "Gholdengo" },
+      { species: "Kingambit" },
+      { species: "Heatran", item: "Air Balloon" },
+    ],
+  },
+  {
+    name: "Mega Golisopod Latios Cycle",
+    archetype: "reg_md_lati_goli",
+    notes: "Signature Regulation M-D Japanese ladder core: Mega Golisopod + Specs Latios + Heatran.",
+    picks: [
+      { species: "Golisopod", item: "Golisopite" },
+      { species: "Latios", item: "Choice Specs" },
+      { species: "Heatran", item: "Assault Vest" },
+      { species: "Hippowdon", item: "Rocky Helmet" },
+      { species: "Primarina", item: "Mystic Water" },
+      { species: "Regieleki", item: "Focus Sash" },
+    ],
+  },
+  {
+    name: "Mega Kangaskhan Hyper Offense",
+    archetype: "mega_kanga_ho",
+    notes: "Parental Bond Mega Kangaskhan paired with fast cleaners and Ghost immunity pivot.",
+    picks: [
+      { species: "Kangaskhan", item: "Kangaskhanite" },
+      { species: "Garchomp", item: "Focus Sash" },
+      { species: "Gholdengo" },
+      { species: "Mimikyu" },
+      { species: "Greninja", item: "Choice Scarf" },
+      { species: "Dragonite" },
+    ],
+  },
+  {
+    name: "Mega Lucario Z Offense",
+    archetype: "mega_lucario_z",
+    notes: "New Champions Mega Lucario Z high-tempo offensive core.",
+    picks: [
+      { species: "Lucario", item: "Lucarionite Z" },
+      { species: "Rotom-Wash" },
+      { species: "Garchomp", item: "Rocky Helmet" },
+      { species: "Dragonite" },
+      { species: "Primarina", item: "Assault Vest" },
+      { species: "Incineroar" },
+    ],
+  },
+  {
+    name: "Mega Garchomp Z Dragon Spam",
+    archetype: "mega_chomp_z",
+    notes: "Mega Garchomp Z pure-Dragon breaker with Steel/Fairy anti-dragon backbone.",
+    picks: [
+      { species: "Garchomp", item: "Garchompite Z" },
+      { species: "Corviknight" },
+      { species: "Primarina", item: "Assault Vest" },
+      { species: "Heatran", item: "Air Balloon" },
+      { species: "Kingambit" },
+      { species: "Regieleki", item: "Choice Specs" },
+    ],
+  },
+  {
+    name: "Mega Gardevoir Fairy Psychic",
+    archetype: "mega_gardevoir_balance",
+    notes: "Pixilate Mega Gardevoir wallbreaker supported by sturdy Steel/Water/Ground core.",
+    picks: [
+      { species: "Gardevoir", item: "Gardevoirite" },
+      { species: "Heatran", item: "Assault Vest" },
+      { species: "Hippowdon", item: "Sitrus Berry" },
+      { species: "Rotom-Wash" },
+      { species: "Dragonite" },
+      { species: "Kingambit" },
+    ],
+  },
+  {
+    name: "Mega Lopunny Scrappy Pivot",
+    archetype: "mega_lopunny_pivot",
+    notes: "Fast Scrappy Fake Out Mega Lopunny VoltTurn offense.",
+    picks: [
+      { species: "Lopunny", item: "Lopunnite" },
+      { species: "Rotom-Wash" },
+      { species: "Rillaboom" },
+      { species: "Heatran", item: "Air Balloon" },
+      { species: "Garchomp", item: "Choice Scarf" },
+      { species: "Gholdengo" },
+    ],
+  },
+  {
+    name: "Mega Tatsugiri Dondozo Water",
+    archetype: "reg_md_tatsu_dozo",
+    notes: "Regulation M-D debut Mega Tatsugiri alongside Unaware Dondozo & bulky pivots.",
+    picks: [
+      { species: "Tatsugiri", item: "Tatsugirinite" },
+      { species: "Dondozo", item: "Leftovers" },
+      { species: "Archaludon", item: "Assault Vest" },
+      { species: "Rillaboom" },
+      { species: "Incineroar" },
+      { species: "Garchomp", item: "Focus Sash" },
+    ],
+  },
+  {
+    name: "Mega Charizard X Dragon Dance",
+    archetype: "mega_zardx_ho",
+    notes: "Tough Claws Mega Charizard X setup sweep with Grassy Terrain & hazard control.",
+    picks: [
+      { species: "Charizard", item: "Charizardite X" },
+      { species: "Rillaboom" },
+      { species: "Primarina", item: "Choice Specs" },
+      { species: "Garchomp", item: "Focus Sash" },
+      { species: "Corviknight" },
+      { species: "Kingambit" },
     ],
   },
 ];

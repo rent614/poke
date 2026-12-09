@@ -164,7 +164,8 @@ class TestProtocolAndAgents(unittest.TestCase):
     def test_belief_tracker_fallback_types(self) -> None:
         tracker = OpponentBeliefTracker()
         self.assertEqual(tracker.get_types("Heatran-Mega"), ["Fire", "Steel"])
-        self.assertEqual(tracker.get_types("Garchomp-Mega-Z"), ["Dragon", "Ground"])
+        self.assertEqual(tracker.get_types("Garchomp"), ["Dragon", "Ground"])
+        self.assertEqual(tracker.get_types("Garchomp-Mega-Z"), ["Dragon"])
 
     def test_detect_reg_md_format_id(self) -> None:
         import tempfile

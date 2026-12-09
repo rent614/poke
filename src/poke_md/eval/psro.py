@@ -154,6 +154,13 @@ class PSROCoEvolver:
         self.nash_weights = solve_meta_nash(self.winrate_matrix)
         self.round_idx += 1
 
+        counter_idx = len(self.meta_teams) - 1
+        counter_vs_meta = {
+            self.meta_teams[j].name: round(self.winrate_matrix[counter_idx][j], 4)
+            for j in range(counter_idx)
+        }
+        top_performing = builder.top_performing_sets(min_trials=2, top_k=20)
+
         summary = {
             "round": self.round_idx,
             "meta_teams": [copy.deepcopy(t) for t in self.meta_teams],
@@ -164,6 +171,8 @@ class PSROCoEvolver:
             "best_counter_team": counter_team,
             "best_counter_winrate": round(best_eval.winrate, 4),
             "best_counter_min_winrate": round(best_eval.min_matchup_winrate, 4),
+            "counter_vs_meta": counter_vs_meta,
+            "top_performing_sets": top_performing,
         }
 
         if checkpoint_dir is not None:

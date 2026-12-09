@@ -53,6 +53,20 @@ def _is_mega_stone_name(item: str) -> bool:
     return low.endswith("ite") or low.endswith("ite x") or low.endswith("ite y") or low.endswith("ite z")
 
 
+_CHOICE_ITEMS = frozenset({"choiceband", "choicespecs", "choicescarf"})
+_CHOICE_ALLOWED_STATUS = frozenset({"trick", "switcheroo"})
+
+
+def _is_choice_item(item: str) -> bool:
+    return normalize_id(item) in _CHOICE_ITEMS
+
+
+def _is_bad_move_for_choice(move_name: str) -> bool:
+    if not _is_status_move(move_name):
+        return False
+    return normalize_id(move_name) not in _CHOICE_ALLOWED_STATUS
+
+
 @dataclass
 class EvaluatedTeam:
     """A candidate Regulation M-D team scored against the meta benchmark pool."""
@@ -100,6 +114,7 @@ class EvolutionaryTeamBuilder:
         sampling_mode: str = "ucb",
         ucb_c: float = 0.45,
         freerider_penalty: float = 0.04,
+        seed_from_benchmarks: bool = True,
         matchup_evaluator: Optional[MatchupEvalFn] = None,
     ) -> None:
         self.bridge = bridge
@@ -122,6 +137,7 @@ class EvolutionaryTeamBuilder:
         self.sampling_mode = sampling_mode
         self.ucb_c = ucb_c
         self.freerider_penalty = freerider_penalty
+        self.seed_from_benchmarks = seed_from_benchmarks
         self._rng = random.Random(seed)
         self._matchup_evaluator = matchup_evaluator
 
@@ -304,6 +320,7 @@ class EvolutionaryTeamBuilder:
         kept_moves = [m for i, m in enumerate(pset.moves) if i != slot_idx]
         existing_ids = {normalize_id(m) for m in pset.moves}
         is_av = normalize_id(pset.item) == "assaultvest"
+        is_choice = _is_choice_item(pset.item)
 
         # Track (move_type, category) of kept standard (non-priority, non-pivot) attacks
         kept_standard_attacks: set[tuple[str, str]] = set()
@@ -317,6 +334,8 @@ class EvolutionaryTeamBuilder:
             if normalize_id(m) in existing_ids:
                 continue
             if is_av and _is_status_move(m):
+                continue
+            if is_choice and _is_bad_move_for_choice(m):
                 continue
             minfo = lookup_move_info(m)
             # Avoid redundant same-type & same-category standard attack (e.g. Earthquake + Stomping Tantrum)
@@ -350,6 +369,7 @@ class EvolutionaryTeamBuilder:
         other_items = {normalize_id(m.item) for m in team_mons if m is not pset and m.item}
         other_megas = sum(1 for m in team_mons if m is not pset and m.is_mega_stone_holder())
         has_status = any(_is_status_move(mv) for mv in pset.moves)
+        has_bad_choice_move = any(_is_bad_move_for_choice(mv) for mv in pset.moves)
         cur_item_id = normalize_id(pset.item)
 
         candidates = []
@@ -360,6 +380,8 @@ class EvolutionaryTeamBuilder:
             if _is_mega_stone_name(it) and other_megas >= self.max_megas_per_team:
                 continue
             if it_id == "assaultvest" and has_status:
+                continue
+            if it_id in _CHOICE_ITEMS and has_bad_choice_move:
                 continue
             candidates.append(it)
 
@@ -612,10 +634,20 @@ class EvolutionaryTeamBuilder:
                 return evaluated
             population = self._breed_next_generation(evaluated, start_gen)
         else:
-            population = [
-                self.sample_random_team(f"gen00_cand{i+1:02d}")
-                for i in range(self.population_size)
-            ]
+            population = []
+            # Warm-start ~25% of gen00 from mutated strong meta cores + ~75% fresh full-dex exploration
+            if self.seed_from_benchmarks and self.benchmark_teams:
+                n_warm = max(1, min(len(self.benchmark_teams), self.population_size // 4))
+                warm_sources = self._rng.sample(self.benchmark_teams, k=n_warm)
+                for idx, src_team in enumerate(warm_sources):
+                    try:
+                        mutated_seed = self.mutate(src_team, f"gen00_warm{idx+1:02d}")
+                        if not mutated_seed.validate_reg_md():
+                            population.append(mutated_seed)
+                    except Exception:
+                        pass
+            while len(population) < self.population_size:
+                population.append(self.sample_random_team(f"gen00_cand{len(population)+1:02d}"))
 
         for gen in range(start_gen, generations):
             evaluated = [
