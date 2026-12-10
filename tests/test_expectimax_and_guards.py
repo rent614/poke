@@ -116,6 +116,73 @@ class TestChoiceItemGuard(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------------------
+# Trick / Switcheroo guard for non-Choice items
+# --------------------------------------------------------------------------------------
+class TestTrickItemGuard(unittest.TestCase):
+    TRIALS = 60
+    MOVES = ["Make It Rain", "Shadow Ball", "Nasty Plot", "Protect"]
+
+    def _pools(self) -> dict:
+        viable = ["Trick", "Switcheroo", "Focus Blast", "Recover", "Thunderbolt"]
+        items = ["Choice Specs", "Choice Scarf", "Leftovers", "Life Orb", "Sitrus Berry"]
+        return {"gholdengo": {"viable_moves": viable, "viable_items": items, "viable_natures": []}}
+
+    def test_trick_never_mutated_onto_shuca_berry_holder(self) -> None:
+        builder = _builder(self._pools())
+        seen: set[str] = set()
+        for _ in range(self.TRIALS):
+            pset = _mon("Gholdengo", "Shuca Berry", list(self.MOVES), nature="Modest")
+            builder._mutate_move_slot(pset)
+            seen |= set(pset.moves)
+            self.assertFalse({"Trick", "Switcheroo"} & set(pset.moves),
+                             f"Shuca Berry holder received Trick/Switcheroo: {pset.moves}")
+        self.assertTrue(seen & {"Focus Blast", "Recover", "Thunderbolt"}, f"no move mutation occurred: {seen}")
+
+    def test_trick_still_allowed_on_choice_scarf_holder(self) -> None:
+        builder = _builder(self._pools())
+        seen: set[str] = set()
+        for _ in range(self.TRIALS):
+            pset = _mon("Gholdengo", "Choice Scarf",
+                        ["Make It Rain", "Shadow Ball", "Focus Blast", "Thunderbolt"], nature="Timid")
+            builder._mutate_move_slot(pset)
+            seen |= set(pset.moves)
+        self.assertIn("Trick", seen, f"Trick was never offered to a Choice Scarf holder: {seen}")
+
+    def test_trick_user_keeps_trick_compatible_item(self) -> None:
+        builder = _builder(self._pools())
+        seen: set[str] = set()
+        for _ in range(self.TRIALS):
+            pset = _mon("Gholdengo", "Choice Specs",
+                        ["Make It Rain", "Shadow Ball", "Focus Blast", "Trick"], nature="Modest")
+            builder._mutate_item_slot(pset, [pset])
+            seen.add(pset.item)
+            self.assertNotIn(pset.item, {"Leftovers", "Life Orb", "Sitrus Berry"},
+                             f"Trick user was given a non-trick item: {pset.item}")
+        self.assertIn("Choice Scarf", seen, f"no legal item mutation occurred: {seen}")
+
+
+# --------------------------------------------------------------------------------------
+# Generated Full-Dex pool: competitive setup-move priority
+# --------------------------------------------------------------------------------------
+class TestFullDexPoolSetupPriority(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        from pathlib import Path
+
+        pool_path = Path(__file__).resolve().parents[1] / "data" / "reg_md_full_dex_pool.json"
+        data = json.loads(pool_path.read_text(encoding="utf-8"))
+        cls.sets = {s["set_id"]: s for s in data["candidate_sets"]}
+
+    def test_mega_charizard_x_uses_dragon_dance(self) -> None:
+        moves = self.sets["charizard-charizarditex"]["moves"]
+        self.assertIn("Dragon Dance", moves)
+        self.assertNotIn("Belly Drum", moves)
+
+    def test_fast_arcanine_has_no_curse(self) -> None:
+        self.assertNotIn("Curse", self.sets["arcanine-auto-physical"]["moves"])
+
+
+# --------------------------------------------------------------------------------------
 # ExpectimaxAgent
 # --------------------------------------------------------------------------------------
 def _mv(name: str, mid: str, target: str = "normal") -> dict:

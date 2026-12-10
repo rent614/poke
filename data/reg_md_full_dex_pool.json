@@ -5,10 +5,10 @@
     "mode": "full_dex",
     "needs_showdown_validation": false,
     "legal_final_species_scanned": 285,
-    "total_candidate_sets": 377,
+    "total_candidate_sets": 379,
     "curated_sets": 37,
-    "auto_standard_sets": 260,
-    "auto_mega_sets": 80,
+    "auto_standard_sets": 261,
+    "auto_mega_sets": 81,
     "species_pools_count": 285,
     "benchmark_teams_count": 24
   },
@@ -1495,7 +1495,7 @@
         "Flare Blitz",
         "Outrage",
         "Double-Edge",
-        "Belly Drum"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 2,
@@ -1789,6 +1789,43 @@
       "is_curated": false
     },
     {
+      "set_id": "pidgeot-auto-physical",
+      "species": "Pidgeot",
+      "item": "Sitrus Berry",
+      "ability": "Keen Eye",
+      "nature": "Jolly",
+      "level": 50,
+      "moves": [
+        "Brave Bird",
+        "U-turn",
+        "Quick Attack"
+      ],
+      "sp": {
+        "hp": 2,
+        "atk": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Normal",
+        "Flying"
+      ],
+      "base_stats": {
+        "hp": 83,
+        "atk": 80,
+        "def": 75,
+        "spa": 70,
+        "spd": 70,
+        "spe": 101
+      },
+      "role_tags": [
+        "physical",
+        "fast",
+        "sweeper"
+      ],
+      "is_curated": false
+    },
+    {
       "set_id": "arbok-auto-physical",
       "species": "Arbok",
       "item": "Life Orb",
@@ -1819,6 +1856,43 @@
         "spe": 80
       },
       "role_tags": [
+        "physical",
+        "fast",
+        "sweeper"
+      ],
+      "is_curated": false
+    },
+    {
+      "set_id": "raichu-raichunitex",
+      "species": "Raichu",
+      "item": "Raichunite X",
+      "ability": "Static",
+      "nature": "Jolly",
+      "level": 50,
+      "moves": [
+        "Volt Tackle",
+        "Knock Off",
+        "Volt Switch"
+      ],
+      "sp": {
+        "hp": 2,
+        "atk": 32,
+        "spe": 32
+      },
+      "ivs": {},
+      "types": [
+        "Electric"
+      ],
+      "base_stats": {
+        "hp": 60,
+        "atk": 90,
+        "def": 55,
+        "spa": 90,
+        "spd": 80,
+        "spe": 110
+      },
+      "role_tags": [
+        "mega",
         "physical",
         "fast",
         "sweeper"
@@ -2021,7 +2095,7 @@
         "Overheat",
         "Energy Ball",
         "Dark Pulse",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -2058,7 +2132,7 @@
         "Ice Beam",
         "Moonblast",
         "Dark Pulse",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -2096,7 +2170,7 @@
         "Hyper Voice",
         "Moonblast",
         "Fire Blast",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -2244,7 +2318,7 @@
         "Raging Fury",
         "Outrage",
         "Double-Edge",
-        "Curse"
+        "Extreme Speed"
       ],
       "sp": {
         "hp": 2,
@@ -2319,7 +2393,7 @@
         "Psychic",
         "Energy Ball",
         "Focus Blast",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -2357,7 +2431,7 @@
         "Psychic",
         "Energy Ball",
         "Focus Blast",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -2504,7 +2578,7 @@
         "Surf",
         "Psychic",
         "Fire Blast",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -2542,7 +2616,7 @@
         "Surf",
         "Psychic",
         "Fire Blast",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -2882,7 +2956,7 @@
         "Psychic",
         "Dazzling Gleam",
         "Energy Ball",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -2920,7 +2994,7 @@
         "Lunge",
         "Aerial Ace",
         "Close Combat",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -2958,7 +3032,7 @@
         "Lunge",
         "Close Combat",
         "Earthquake",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -2995,7 +3069,7 @@
         "Double-Edge",
         "Outrage",
         "Close Combat",
-        "Curse"
+        "Raging Bull"
       ],
       "sp": {
         "hp": 2,
@@ -3291,7 +3365,7 @@
         "Thunderbolt",
         "Hyper Voice",
         "Alluring Voice",
-        "Agility"
+        "Calm Mind"
       ],
       "sp": {
         "hp": 2,
@@ -3364,7 +3438,7 @@
         "Stone Edge",
         "Dual Wingbeat",
         "Earthquake",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 2,
@@ -3403,7 +3477,7 @@
         "Stone Edge",
         "Dual Wingbeat",
         "Earthquake",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 2,
@@ -3665,7 +3739,7 @@
         "Liquidation",
         "Outrage",
         "Double-Edge",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 32,
@@ -3702,7 +3776,7 @@
         "Liquidation",
         "Outrage",
         "Double-Edge",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 32,
@@ -3993,7 +4067,7 @@
         "Surf",
         "Psychic",
         "Fire Blast",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -4030,7 +4104,7 @@
         "Sludge Wave",
         "Psychic",
         "Fire Blast",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -4104,7 +4178,7 @@
         "Gyro Ball",
         "Earthquake",
         "Double-Edge",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 32,
@@ -4179,7 +4253,7 @@
         "Liquidation",
         "Gunk Shot",
         "Double-Edge",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -4217,7 +4291,7 @@
         "U-turn",
         "Iron Head",
         "Double-Edge",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -4255,7 +4329,7 @@
         "U-turn",
         "Iron Head",
         "Double-Edge",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -4292,7 +4366,7 @@
         "Megahorn",
         "Close Combat",
         "Double-Edge",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -4330,7 +4404,7 @@
         "Megahorn",
         "Close Combat",
         "Double-Edge",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -4368,7 +4442,7 @@
         "Iron Head",
         "Brave Bird",
         "Body Press",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -4521,7 +4595,7 @@
         "Stone Edge",
         "Knock Off",
         "Outrage",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 32,
@@ -4559,7 +4633,7 @@
         "Stone Edge",
         "Knock Off",
         "Outrage",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 32,
@@ -4671,7 +4745,7 @@
         "Flare Blitz",
         "High Jump Kick",
         "Brave Bird",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -4710,7 +4784,7 @@
         "Flare Blitz",
         "High Jump Kick",
         "Brave Bird",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -5274,7 +5348,7 @@
         "Gunk Shot",
         "Double-Edge",
         "Earthquake",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -5498,7 +5572,7 @@
         "Psychic",
         "Earth Power",
         "Energy Ball",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -5831,7 +5905,7 @@
       "moves": [
         "Poltergeist",
         "Gunk Shot",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -6422,7 +6496,7 @@
         "Wood Hammer",
         "Headlong Rush",
         "Outrage",
-        "Curse"
+        "Shell Smash"
       ],
       "sp": {
         "hp": 32,
@@ -6459,7 +6533,7 @@
         "Raging Fury",
         "Close Combat",
         "Double-Edge",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -6685,7 +6759,7 @@
         "Head Smash",
         "Outrage",
         "Double-Edge",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -6948,7 +7022,7 @@
         "High Jump Kick",
         "Meteor Mash",
         "Earthquake",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -6987,7 +7061,7 @@
         "Focus Blast",
         "Flash Cannon",
         "Psychic",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -7026,7 +7100,7 @@
         "Focus Blast",
         "Flash Cannon",
         "Psychic",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -7064,7 +7138,7 @@
         "Gunk Shot",
         "Close Combat",
         "Earthquake",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -7102,7 +7176,7 @@
         "Wood Hammer",
         "Ice Hammer",
         "Outrage",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -7140,7 +7214,7 @@
         "Wood Hammer",
         "Ice Hammer",
         "Outrage",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -7214,7 +7288,7 @@
         "Earthquake",
         "Stone Edge",
         "Outrage",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -7251,7 +7325,7 @@
         "Leaf Blade",
         "Double-Edge",
         "Knock Off",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -7361,7 +7435,7 @@
         "Icicle Spear",
         "Earthquake",
         "Double-Edge",
-        "Curse"
+        "Ice Shard"
       ],
       "sp": {
         "hp": 2,
@@ -7399,7 +7473,7 @@
         "Tri Attack",
         "Ice Beam",
         "Psychic",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -7435,7 +7509,7 @@
       "moves": [
         "Zen Headbutt",
         "Close Combat",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -7473,7 +7547,7 @@
       "moves": [
         "Zen Headbutt",
         "Close Combat",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -7549,7 +7623,7 @@
       "moves": [
         "Ice Spinner",
         "Poltergeist",
-        "Curse"
+        "Ice Shard"
       ],
       "sp": {
         "hp": 2,
@@ -7814,7 +7888,7 @@
         "Leaf Blade",
         "Outrage",
         "Double-Edge",
-        "Coil"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -8220,7 +8294,7 @@
         "Earthquake",
         "Iron Head",
         "Double-Edge",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -8259,7 +8333,7 @@
         "Earthquake",
         "Iron Head",
         "Double-Edge",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -8558,7 +8632,7 @@
         "Knock Off",
         "High Jump Kick",
         "Outrage",
-        "Bulk Up"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 32,
@@ -8661,7 +8735,7 @@
     {
       "set_id": "garbodor-auto-physical",
       "species": "Garbodor",
-      "item": "Life Orb",
+      "item": "Choice Band",
       "ability": "Stench",
       "nature": "Adamant",
       "level": 50,
@@ -8669,7 +8743,7 @@
         "Gunk Shot",
         "Body Slam",
         "Body Press",
-        "Curse"
+        "Poison Jab"
       ],
       "sp": {
         "hp": 32,
@@ -9041,7 +9115,7 @@
         "Icicle Spear",
         "Double-Edge",
         "Close Combat",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -9301,7 +9375,7 @@
         "Bug Buzz",
         "Overheat",
         "Psychic",
-        "Calm Mind"
+        "Quiver Dance"
       ],
       "sp": {
         "hp": 2,
@@ -9451,7 +9525,7 @@
         "Wood Hammer",
         "Close Combat",
         "Double-Edge",
-        "Belly Drum"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -9489,7 +9563,7 @@
         "Wood Hammer",
         "Close Combat",
         "Double-Edge",
-        "Belly Drum"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -9526,7 +9600,7 @@
         "Overheat",
         "Psychic",
         "Hyper Voice",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -9565,7 +9639,7 @@
         "Overheat",
         "Psychic",
         "Hyper Voice",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -9642,7 +9716,7 @@
         "Mega Kick",
         "Earthquake",
         "Superpower",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -9679,7 +9753,7 @@
         "Flare Blitz",
         "Brave Bird",
         "Double-Edge",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -9979,7 +10053,7 @@
         "Close Combat",
         "Darkest Lariat",
         "Outrage",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -10053,7 +10127,7 @@
         "Psychic",
         "Energy Ball",
         "Thunderbolt",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -10091,7 +10165,7 @@
         "Psychic",
         "Energy Ball",
         "Thunderbolt",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -10128,7 +10202,7 @@
         "Psychic",
         "Energy Ball",
         "Thunderbolt",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -10166,7 +10240,7 @@
         "Psychic",
         "Energy Ball",
         "Thunderbolt",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -10240,7 +10314,7 @@
         "Moonblast",
         "Energy Ball",
         "Psychic",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -10388,7 +10462,7 @@
         "Stone Edge",
         "Close Combat",
         "Earthquake",
-        "Bulk Up"
+        "Shell Smash"
       ],
       "sp": {
         "hp": 2,
@@ -10427,7 +10501,7 @@
         "Stone Edge",
         "Liquidation",
         "Close Combat",
-        "Bulk Up"
+        "Shell Smash"
       ],
       "sp": {
         "hp": 32,
@@ -10613,7 +10687,7 @@
         "Head Smash",
         "Outrage",
         "Close Combat",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 32,
@@ -10723,7 +10797,7 @@
         "High Jump Kick",
         "Brave Bird",
         "Mega Kick",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -10762,7 +10836,7 @@
         "High Jump Kick",
         "Brave Bird",
         "Mega Kick",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -10986,7 +11060,7 @@
         "Poltergeist",
         "Power Whip",
         "Gyro Ball",
-        "Curse"
+        "Shadow Sneak"
       ],
       "sp": {
         "hp": 2,
@@ -11172,7 +11246,7 @@
         "Leaf Blade",
         "Poltergeist",
         "Brave Bird",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -11209,7 +11283,7 @@
         "Leaf Blade",
         "Close Combat",
         "Brave Bird",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -11358,7 +11432,7 @@
         "Stone Edge",
         "Double-Edge",
         "Close Combat",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -11395,7 +11469,7 @@
         "Stone Edge",
         "Outrage",
         "Double-Edge",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -11432,7 +11506,7 @@
         "Stone Edge",
         "Outrage",
         "Double-Edge",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -11579,7 +11653,7 @@
         "Sludge Wave",
         "Overheat",
         "Hyper Voice",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -11802,7 +11876,7 @@
         "Outrage",
         "Close Combat",
         "Double-Edge",
-        "Belly Drum"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 2,
@@ -11840,7 +11914,7 @@
         "Flare Blitz",
         "High Jump Kick",
         "Double-Edge",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -11914,7 +11988,7 @@
         "Dark Pulse",
         "Psychic",
         "Grass Knot",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 2,
@@ -12171,7 +12245,7 @@
         "Shadow Ball",
         "Psychic",
         "Dark Pulse",
-        "Calm Mind"
+        "Shell Smash"
       ],
       "sp": {
         "hp": 32,
@@ -12207,7 +12281,7 @@
         "Psychic",
         "Dazzling Gleam",
         "Dark Pulse",
-        "Agility"
+        "Calm Mind"
       ],
       "sp": {
         "hp": 32,
@@ -12281,7 +12355,7 @@
         "Gyro Ball",
         "Double-Edge",
         "Close Combat",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -12317,7 +12391,7 @@
         "Meteor Assault",
         "First Impression",
         "Brave Bird",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -12353,7 +12427,7 @@
         "Ice Beam",
         "Psychic",
         "Energy Ball",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -12463,7 +12537,7 @@
         "Close Combat",
         "First Impression",
         "Knock Off",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -12501,7 +12575,7 @@
         "Close Combat",
         "First Impression",
         "Knock Off",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 32,
@@ -12687,7 +12761,7 @@
         "Outrage",
         "Double-Edge",
         "U-turn",
-        "Curse"
+        "Dragon Dance"
       ],
       "sp": {
         "hp": 2,
@@ -12874,7 +12948,7 @@
         "Close Combat",
         "Gunk Shot",
         "U-turn",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -12912,7 +12986,7 @@
         "Crunch",
         "Gunk Shot",
         "Double-Edge",
-        "Curse"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -13025,7 +13099,7 @@
         "Wave Crash",
         "Close Combat",
         "Brave Bird",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -13286,7 +13360,7 @@
         "Flare Blitz",
         "Poltergeist",
         "Close Combat",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -13360,7 +13434,7 @@
         "Crunch",
         "Outrage",
         "Double-Edge",
-        "Curse"
+        "Jaw Lock"
       ],
       "sp": {
         "hp": 2,
@@ -13510,7 +13584,7 @@
         "Psychic",
         "Energy Ball",
         "Hyper Voice",
-        "Agility"
+        "Calm Mind"
       ],
       "sp": {
         "hp": 2,
@@ -13771,7 +13845,7 @@
         "Brave Bird",
         "Close Combat",
         "Mega Kick",
-        "Bulk Up"
+        "Swords Dance"
       ],
       "sp": {
         "hp": 2,
@@ -13924,7 +13998,7 @@
         "Hyper Voice",
         "Psychic",
         "Energy Ball",
-        "Agility"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -14038,7 +14112,7 @@
         "Leaf Storm",
         "Shadow Ball",
         "Scald",
-        "Calm Mind"
+        "Nasty Plot"
       ],
       "sp": {
         "hp": 32,
@@ -26730,7 +26804,7 @@
             "U-turn",
             "Iron Head",
             "Double-Edge",
-            "Curse"
+            "Swords Dance"
           ],
           "sp": {
             "hp": 32,
@@ -28133,7 +28207,7 @@
             "Psychic",
             "Dazzling Gleam",
             "Dark Pulse",
-            "Agility"
+            "Calm Mind"
           ],
           "sp": {
             "hp": 32,
@@ -28596,7 +28670,7 @@
             "Ice Beam",
             "Moonblast",
             "Dark Pulse",
-            "Agility"
+            "Nasty Plot"
           ],
           "sp": {
             "hp": 2,
@@ -29301,7 +29375,7 @@
             "Focus Blast",
             "Flash Cannon",
             "Psychic",
-            "Agility"
+            "Nasty Plot"
           ],
           "sp": {
             "hp": 2,
@@ -30473,7 +30547,7 @@
             "Flare Blitz",
             "Outrage",
             "Double-Edge",
-            "Belly Drum"
+            "Dragon Dance"
           ],
           "sp": {
             "hp": 2,

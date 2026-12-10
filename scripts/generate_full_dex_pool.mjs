@@ -33,6 +33,21 @@ const validator = new TeamValidator(FORMAT_ID);
 // Curated competitive move preferences
 const SETUP_PHYS = new Set(["swordsdance", "dragondance", "bulkup", "coil", "bellydrum", "shellsmash", "shiftgear", "curse", "tidyup"]);
 const SETUP_SPEC = new Set(["nastyplot", "calmmind", "quiverdance", "tailglow", "shellsmash", "workup", "agility"]);
+// Competitive priority order for auto-assigned setup moves (best first).
+// Avoids alphabetical picks such as Belly Drum over Dragon Dance on Mega Charizard X.
+const SETUP_PHYS_PRIORITY = ["shellsmash", "shiftgear", "dragondance", "swordsdance", "tidyup", "bulkup", "coil", "bellydrum", "curse"];
+const SETUP_SPEC_PRIORITY = ["quiverdance", "shellsmash", "tailglow", "nastyplot", "calmmind", "agility", "workup"];
+// Setup moves not auto-assigned to fast attackers (still kept in viable_moves for evolution).
+const SLOW_ONLY_SETUP = new Set(["bellydrum", "curse"]);
+
+function pickByPriority(allMoves, priorityIds, usedIds) {
+  for (const id of priorityIds) {
+    if (usedIds.has(id)) continue;
+    const mv = allMoves.find((m) => m.id === id);
+    if (mv) return mv;
+  }
+  return undefined;
+}
 const RECOVERY = new Set(["recover", "roost", "slackoff", "softboiled", "moonlight", "morningsun", "synthesis", "shoreup", "milkdrink", "strengthsap", "wish", "rest"]);
 const HAZARDS = new Set(["stealthrock", "spikes", "toxicspikes", "stickyweb"]);
 const PIVOT = new Set(["uturn", "voltswitch", "flipturn", "partingshot", "chillyreception", "teleport"]);
@@ -165,7 +180,8 @@ function pickMovesForRole(allMoves, types, role, bs) {
 
   if (role === "physical" || role === "special") {
     const cat = role === "physical" ? "Physical" : "Special";
-    const setupSet = role === "physical" ? SETUP_PHYS : SETUP_SPEC;
+    const setupPriority = (role === "physical" ? SETUP_PHYS_PRIORITY : SETUP_SPEC_PRIORITY)
+      .filter((id) => bs.spe < 75 || !SLOW_ONLY_SETUP.has(id));
     const ranked = allMoves
       .map((mv) => ({ mv, sc: scoreAttackMove(mv, types, cat) }))
       .filter((x) => x.sc > 20)
@@ -182,7 +198,7 @@ function pickMovesForRole(allMoves, types, role, bs) {
       if (!usedTypes.has(x.mv.type)) addMove(x.mv);
     }
     // 3) 4th slot: setup or pivot or priority or 4th coverage
-    const setupMv = allMoves.find((m) => setupSet.has(m.id) && !usedIds.has(m.id));
+    const setupMv = pickByPriority(allMoves, setupPriority, usedIds);
     const pivotMv = allMoves.find((m) => PIVOT.has(m.id) && !usedIds.has(m.id));
     const prioMv = ranked.find((x) => x.mv.priority > 0 && !usedIds.has(x.mv.id));
     if (setupMv && bs.hp + bs.def + bs.spd >= 200) {

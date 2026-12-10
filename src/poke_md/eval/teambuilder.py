@@ -55,6 +55,12 @@ def _is_mega_stone_name(item: str) -> bool:
 
 _CHOICE_ITEMS = frozenset({"choiceband", "choicespecs", "choicescarf"})
 _CHOICE_ALLOWED_STATUS = frozenset({"trick", "switcheroo"})
+# Trick / Switcheroo only make sense when the held item is worth handing to the opponent.
+_TRICK_MOVES = frozenset({"trick", "switcheroo"})
+_TRICK_ITEMS = frozenset({
+    "choiceband", "choicespecs", "choicescarf", "flameorb", "toxicorb",
+    "blacksludge", "stickybarb", "laggingtail", "ironball",
+})
 
 
 def _is_choice_item(item: str) -> bool:
@@ -321,6 +327,7 @@ class EvolutionaryTeamBuilder:
         existing_ids = {normalize_id(m) for m in pset.moves}
         is_av = normalize_id(pset.item) == "assaultvest"
         is_choice = _is_choice_item(pset.item)
+        has_trick_item = normalize_id(pset.item) in _TRICK_ITEMS
 
         # Track (move_type, category) of kept standard (non-priority, non-pivot) attacks
         kept_standard_attacks: set[tuple[str, str]] = set()
@@ -336,6 +343,8 @@ class EvolutionaryTeamBuilder:
             if is_av and _is_status_move(m):
                 continue
             if is_choice and _is_bad_move_for_choice(m):
+                continue
+            if not has_trick_item and normalize_id(m) in _TRICK_MOVES:
                 continue
             minfo = lookup_move_info(m)
             # Avoid redundant same-type & same-category standard attack (e.g. Earthquake + Stomping Tantrum)
@@ -370,6 +379,7 @@ class EvolutionaryTeamBuilder:
         other_megas = sum(1 for m in team_mons if m is not pset and m.is_mega_stone_holder())
         has_status = any(_is_status_move(mv) for mv in pset.moves)
         has_bad_choice_move = any(_is_bad_move_for_choice(mv) for mv in pset.moves)
+        has_trick_move = any(normalize_id(mv) in _TRICK_MOVES for mv in pset.moves)
         cur_item_id = normalize_id(pset.item)
 
         candidates = []
@@ -382,6 +392,8 @@ class EvolutionaryTeamBuilder:
             if it_id == "assaultvest" and has_status:
                 continue
             if it_id in _CHOICE_ITEMS and has_bad_choice_move:
+                continue
+            if has_trick_move and it_id not in _TRICK_ITEMS:
                 continue
             candidates.append(it)
 

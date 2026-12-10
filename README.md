@@ -50,6 +50,7 @@ poke/
 │   └── league/             # ハイブリッド汎用構築探索                     [Phase 5]
 │                           #   UniversalTeamOptimizer / RankedLeague（Elo）/
 │                           #   EmpiricalMetaGenerator（ランクマ分布生成）/ NemesisFinder（天敵・弱点診断）
+│       └── sp_tuner.py     # SPOptimizer（Stage-2 Champions SP チューナー: S ライン + CRN + ホールドアウト採用ゲート）
 ├── data/reg_md_meta_pool.json   # 厳選候補セット（37）とベンチマーク構築（POOL_MODE="curated"）
 ├── data/reg_md_full_dex_pool.json  # Reg M-D 全 285 種・377 セット + species_pools + ベンチマーク 24 構築（POOL_MODE="full_dex"）
 ├── scripts/setup_showdown.sh    # Showdown の clone + build
@@ -292,7 +293,31 @@ for h in optimizer.evaluate_holdout(top, games_per_holdout=2, nemesis_games=6):
 
 **いつ 05 を使うか**: ランクマッチに実際に持ち込む構築を決めるときは 05 が最適です。
 `notebooks/05_colab_universal_league.ipynb` は上位構築の Showdown ペースト・Champions SP 配分・弱点診断を
-`DRIVE_ROOT/runs/league/<LEAGUE_RUN_NAME>/export/`（`universal01.txt`〜`universal05.txt`, `summary.json`）に出力します。
+`DRIVE_ROOT/runs/league/<LEAGUE_RUN_NAME>/export/`（`universal01.txt`〜`universal05.txt`, `summary.json`, `sp_tuning_report.json`）に出力します。
+
+### Stage-2 Champions SP チューナー（`poke_md.league.sp_tuner.SPOptimizer`）
+
+Stage 1（リーグ進化探索）で確定した上位構築について、**6 体の種族・技・持ち物・性格を固定したまま**、各スロットの SP 配分（1 能力 0〜32 / 合計 66）だけを専用に最適化します。
+
+- **S ライン調整**: ガントレット相手の Lv50 実数値から素早さラインを集計し、`min_sp_to_outspeed()` で「抜ける最小 SP」を算出して余りを耐久へ回す。竜舞・ニトロチャージ等の積み技持ちは **+1 ライン**（×1.5）も考慮し、トリックルーム・勇敢 / 冷静型は S に振らない
+- **役割別の候補配分**（`generate_sp_candidates()`）: 物理 / 特殊アタッカーは S ライン調整・耐久寄せ（bulky sweeper）、受けは HB/HD 複合耐久（`mixed_bulk_*`）、高 HP 受け（ヘイラッシャ等）は B/D 分散（`high_hp_mixed_bulk`）、AV 持ちは HB 寄せ（`av_phys_bulk` / `av_hp_def`）
+- **CRN（Common Random Numbers）座標上昇**: 上位 Elo ＋ 天敵の固定ガントレット（`build_gauntlet()`）に **固定シード・先後入替** で対戦させ、1 スロットずつ候補を比較。勝ち配分の周辺は ±4 SP で局所探索
+- **未知ホールドアウトによる厳格な採用ゲート**: 探索で一度も使っていないホールドアウト構築で、元の配分と調整後を同一シードで再測定し、**勝率が維持・向上したときだけ採用**（ガントレットへの過学習を防止）
+
+```python
+from poke_md.league import SPOptimizer, build_gauntlet
+
+sp_optimizer = SPOptimizer(bridge=bridge, agent_factory=agent_factory, meta_sets=meta_sets,
+                           games_per_opponent=2, max_candidates_per_slot=7, num_workers=config.num_workers)
+for hr in holdout_results[:3]:
+    gauntlet = build_gauntlet(optimizer.league, hr.team, nemesis_team=hr.weakness_report.nemesis_team, size=12)
+    res = sp_optimizer.tune_team(hr.team, gauntlet_opponents=gauntlet, holdout_opponents=optimizer.holdout_teams,
+                                 holdout_before_winrate=hr.holdout_winrate)
+    if res.adopted:
+        hr.team = res.final_team   # ホールドアウトで検証済みの SP 配分で出力
+```
+
+05 ノートブックでは `RUN_SP_TUNING = True`（既定）のとき 7.5 章で上位 `SP_TUNE_TOP_K` 構築を自動チューニングし、採用された配分がそのまま `universal0X.txt` に反映されます。
 
 ## ローカル開発
 
