@@ -24,6 +24,7 @@ Showdown 側の Reg M-D バリデータ（`config/formats.ts`）で実際に合�
 | **Phase 2** | 進化的 Teambuilder + SP 配分最適化 | `poke_md.eval.teambuilder` |
 | **Phase 3** | Offline RL / 模倣学習 + PFSP（Prioritized Fictitious Self-Play）+ Team Preview（選出）NN | `poke_md.rl`（`rl` extra: `torch`, `gymnasium`, `poke-env`） |
 | **Phase 4** | PSRO による構築と方策の共進化 + ランクマッチ用アドバイザー | `poke_md.eval.psro`, `poke_md.advisor.ranked_advisor` |
+| **Phase 5** | ハイブリッド汎用構築探索（動的ランクマ分布 + 天敵・弱点診断 + 永続 Elo リーグ & 未知構築ホールドアウト） | `poke_md.league` |
 
 ## ディレクトリ構成
 
@@ -44,10 +45,13 @@ poke/
 │   │   ├── models.py         # TeamPreviewNet, BattlePolicyValueNet
 │   │   ├── trainer.py        # OfflineRLTrainer（BC / AWAC）, PFSPTrainer
 │   │   └── nn_agent.py       # NeuralBattleAgent（方策 + 1 手読み再ランク）
-│   └── advisor/
-│       └── ranked_advisor.py # RankedMatchAdvisor（選出・行動推奨）        [Phase 4]
+│   ├── advisor/
+│   │   └── ranked_advisor.py # RankedMatchAdvisor（選出・行動推奨）        [Phase 4]
+│   └── league/             # ハイブリッド汎用構築探索                     [Phase 5]
+│                           #   UniversalTeamOptimizer / RankedLeague（Elo）/
+│                           #   EmpiricalMetaGenerator（ランクマ分布生成）/ NemesisFinder（天敵・弱点診断）
 ├── data/reg_md_meta_pool.json   # 厳選候補セット（37）とベンチマーク構築（POOL_MODE="curated"）
-├── data/reg_md_full_dex_pool.json  # Reg M-D 全約337種・400+ セット + ベンチマーク約10構築（POOL_MODE="full_dex"）
+├── data/reg_md_full_dex_pool.json  # Reg M-D 全 285 種・377 セット + species_pools + ベンチマーク 24 構築（POOL_MODE="full_dex"）
 ├── scripts/setup_showdown.sh    # Showdown の clone + build
 ├── scripts/battle_worker.mjs    # 永続 Node バトルワーカー（対戦・pack_team・validate_team を 5〜10 倍高速化）
 ├── scripts/generate_full_dex_pool.mjs  # full_dex プールを live Showdown で検証しつつ生成
@@ -55,7 +59,8 @@ poke/
 │   ├── 01_colab_setup_and_benchmark.ipynb
 │   ├── 02_colab_team_optimizer.ipynb
 │   ├── 03_colab_rl_training.ipynb
-│   └── 04_colab_psro_and_advisor.ipynb
+│   ├── 04_colab_psro_and_advisor.ipynb
+│   └── 05_colab_universal_league.ipynb
 └── tests/
 ```
 
@@ -77,6 +82,7 @@ poke/
 | `02_colab_team_optimizer.ipynb` | 進化的 Teambuilder + SP 配分（Drive にチェックポイント保存・再開可能） | CPU（ハイメモリ） |
 | `03_colab_rl_training.ipynb` | 自己対戦 / 公開リプレイ収集 → オフライン RL → PFSP → 評価 | **GPU（L4 / A100）** |
 | `04_colab_psro_and_advisor.ipynb` | PSRO 共進化（ナッシュメタ・カウンター構築）+ ランクマッチアドバイザー | CPU（ハイメモリ） |
+| `05_colab_universal_league.ipynb` | **ハイブリッド汎用構築探索**（擬似ランクマ Elo リーグ + 天敵・弱点診断 + 未知 60 構築ホールドアウト検証）。過学習しない汎用構築が欲しいときの第一候補 | CPU（ハイメモリ） |
 
 手動で行う場合は、Colab のセルに次を貼り付けます。
 
@@ -257,6 +263,36 @@ CLI からも実行できます（引数は `--help` を参照）。
 ```bash
 python -m poke_md.advisor.ranked_advisor --help
 ```
+
+## Phase 5: ハイブリッド汎用構築探索（`poke_md.league`）
+
+02（ベンチマーク特化）や 04（Nash メタへのカウンター）は「既知の相手」に強い構築を探すため、評価に使った相手へ過学習しがちです。
+`UniversalTeamOptimizer` は次の 3 つを組み合わせ、**見たことのない相手を含むランクマッチ全体で勝ち越せる汎用構築** を探します。
+
+- **② 動的ランクマ分布生成**（`EmpiricalMetaGenerator`）: 全種プールから使用率の偏りを再現したランクマ風構築を毎ラウンド生成してリーグへ補充。`ingest_public_replays()` で Showdown 公開リプレイの人間構築も取り込み可能
+- **④ 天敵生成・弱点診断**（`NemesisFinder`）: 上位構築ごとに最も刺さる構築（Adversarial Nemesis）を探索し、受けられない攻撃タイプ・脅威ポケモンを弱点診断レポートとして出力。天敵はリーグに追加される
+- **① 永続 Elo リーグ ＆ 未知 60 構築ホールドアウト検証**（`RankedLeague`）: benchmark / evolved / meta_gen / replay / nemesis の全構築を層別マッチングで戦わせて Elo を更新し、上限を超えたら下位を自動で除外。最後に探索中に一度も使わなかった 60 構築で汎化性能（`generalization_score`）を検証
+
+```python
+from poke_md.league import UniversalTeamOptimizer
+
+optimizer = UniversalTeamOptimizer(
+    bridge=bridge, candidate_sets=meta_sets, initial_teams=valid_teams, species_pools=species_pools,
+    agent_factory=agent_factory, work_dir=LEAGUE_DIR, holdout_size=60, initial_meta_teams_count=60,
+    opponents_per_eval=16, games_per_opponent=2, population_size=14, max_league_size=250,
+    num_workers=config.num_workers, seed=42,
+)
+optimizer.ingest_public_replays(FORMAT_ID, max_replays=30)          # 任意
+for _ in range(4):
+    summary = optimizer.run_round(generations=8, nemesis_top_k=4)   # 毎ラウンド work_dir に保存
+top = [e.team for e in optimizer.league.leaderboard(top_k=5)]
+for h in optimizer.evaluate_holdout(top, games_per_holdout=2, nemesis_games=6):
+    print(h.generalization_score, h.holdout_winrate, h.nemesis_winrate, h.weakness_report.summary_lines)
+```
+
+**いつ 05 を使うか**: ランクマッチに実際に持ち込む構築を決めるときは 05 が最適です。
+`notebooks/05_colab_universal_league.ipynb` は上位構築の Showdown ペースト・Champions SP 配分・弱点診断を
+`DRIVE_ROOT/runs/league/<LEAGUE_RUN_NAME>/export/`（`universal01.txt`〜`universal05.txt`, `summary.json`）に出力します。
 
 ## ローカル開発
 
