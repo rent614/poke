@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Optional, Sequence
 
 from poke_md.agents.heuristic_agent import HeuristicAgent
+from poke_md.agents.tactical_agent import TacticalSearchAgent
 from poke_md.rl.encoder import StateEncoder
 from poke_md.rl.models import HAS_TORCH, BattlePolicyValueNet, TeamPreviewNet, _require_torch, resolve_device
 
@@ -213,9 +214,10 @@ class PFSPTrainer:
         self.encoder = StateEncoder(meta_sets=self.meta_sets)
         self.offline = OfflineRLTrainer(preview_model, battle_model, device=self.device, lr=lr)
 
-        # Opponent pool tracks name -> {"winrate": float, "kind": "heuristic"|"snapshot", "ckpt": Path|None}
+        # Opponent pool tracks name -> {"winrate": float, "kind": "tactical"|"heuristic"|"snapshot", "ckpt": Path|None}
         self.opponent_pool: list[dict[str, Any]] = [
-            {"name": "HeuristicAgent", "kind": "heuristic", "winrate": 0.5, "ckpt": None}
+            {"name": "TacticalSearchAgent", "kind": "tactical", "winrate": 0.5, "ckpt": None},
+            {"name": "HeuristicAgent", "kind": "heuristic", "winrate": 0.5, "ckpt": None},
         ]
 
     def _sample_pfsp_opponent(self, power: float = 2.0) -> dict[str, Any]:
@@ -280,7 +282,9 @@ class PFSPTrainer:
                 )
                 rec_learner = RecordingAgentWrapper(learner, encoder=self.encoder, source=f"pfsp_it{it}")
 
-                if op_entry["kind"] == "heuristic":
+                if op_entry["kind"] == "tactical":
+                    opp_agent = TacticalSearchAgent(meta_sets=self.meta_sets, seed=self.seed + it * 100 + g)
+                elif op_entry["kind"] == "heuristic":
                     opp_agent = HeuristicAgent(meta_sets=self.meta_sets, seed=self.seed + it * 100 + g)
                 else:
                     snap_p = TeamPreviewNet.load(Path(op_entry["ckpt"]) / "preview_net.pt", map_location="cpu").eval()

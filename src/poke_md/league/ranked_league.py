@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Optional, Sequence
 
-from poke_md.agents import BattleAgent, ExpectimaxAgent
+from poke_md.agents import BattleAgent, TacticalSearchAgent
 from poke_md.eval.runner import MatchupStats, evaluate_matchup
 from poke_md.eval.teambuilder import EvaluatedTeam, EvolutionaryTeamBuilder, MatchupEvalFn
 from poke_md.league.meta_generator import EmpiricalMetaGenerator
@@ -350,7 +350,7 @@ class UniversalTeamOptimizer:
         self.species_pools = species_pools
         if agent_factory is None:
             meta_copy = list(candidate_sets)
-            agent_factory = lambda: ExpectimaxAgent(meta_sets=meta_copy)  # noqa: E731
+            agent_factory = lambda: TacticalSearchAgent(meta_sets=meta_copy)  # noqa: E731
         self.agent_factory: Callable[[], BattleAgent] = agent_factory
         self.work_dir: Optional[Path] = Path(work_dir) if work_dir is not None else None
         if self.work_dir is not None:

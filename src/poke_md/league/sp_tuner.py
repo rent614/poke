@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Optional, Sequence
 
 from ..agents.base import BattleAgent
-from ..agents.expectimax import ExpectimaxAgent
+from ..agents.tactical_agent import TacticalSearchAgent
 from ..eval.runner import MatchupStats, evaluate_matchup
 from ..mechanics.sp import (
     MAX_SP_PER_STAT,
@@ -521,7 +521,7 @@ class SPOptimizer:
         self.bridge = bridge
         if agent_factory is None:
             meta_copy = list(meta_sets) if meta_sets else []
-            agent_factory = lambda: ExpectimaxAgent(meta_sets=meta_copy)  # noqa: E731
+            agent_factory = lambda: TacticalSearchAgent(meta_sets=meta_copy)  # noqa: E731
         self.agent_factory = agent_factory
         self.games_per_opponent = max(2, int(games_per_opponent))
         self.max_candidates_per_slot = max(2, int(max_candidates_per_slot))

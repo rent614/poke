@@ -7,6 +7,7 @@ from .belief import MOVE_DEX, OpponentBeliefTracker, lookup_move_info
 from .expectimax import ExpectimaxAgent
 from .heuristic_agent import HeuristicAgent
 from .random_agent import RandomAgent
+from .tactical_agent import TacticalSearchAgent
 
 __all__ = [
     "BattleAgent",
@@ -15,5 +16,6 @@ __all__ = [
     "MOVE_DEX",
     "OpponentBeliefTracker",
     "RandomAgent",
+    "TacticalSearchAgent",
     "lookup_move_info",
 ]

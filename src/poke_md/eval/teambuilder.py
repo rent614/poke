@@ -381,11 +381,17 @@ class EvolutionaryTeamBuilder:
         has_bad_choice_move = any(_is_bad_move_for_choice(mv) for mv in pset.moves)
         has_trick_move = any(normalize_id(mv) in _TRICK_MOVES for mv in pset.moves)
         cur_item_id = normalize_id(pset.item)
+        is_ground_immune = (
+            "flying" in {t.lower() for t in pset.types}
+            or normalize_id(pset.ability) in {"levitate", "eartheater"}
+        )
 
         candidates = []
         for it in viable_items:
             it_id = normalize_id(it)
             if not it_id or it_id == cur_item_id or it_id in other_items:
+                continue
+            if it_id == "airballoon" and is_ground_immune:
                 continue
             if _is_mega_stone_name(it) and other_megas >= self.max_megas_per_team:
                 continue

@@ -34,7 +34,8 @@ poke/
 │   ├── config.py           # ProjectConfig（Colab / ローカルのパスと format ID 検出）
 │   ├── mechanics/team.py   # load_meta_pool, load_species_pools, save_team_paste
 │   ├── showdown/bridge.py  # ShowdownBridge（validate_team / run_battle、永続 Node ワーカー経由）
-│   ├── agents/             # RandomAgent, HeuristicAgent, OpponentBeliefTracker
+│   ├── agents/             # RandomAgent, HeuristicAgent, ExpectimaxAgent, OpponentBeliefTracker
+│   │   └── tactical_agent.py # TacticalSearchAgent（2-ply 同時手番探索 + 6→3 同時選出）
 │   ├── eval/
 │   │   ├── runner.py       # evaluate_matchup / evaluate_pool_matrix（勝率評価）
 │   │   ├── teambuilder.py  # EvolutionaryTeamBuilder（進化的探索 + SP 配分）
@@ -44,7 +45,7 @@ poke/
 │   │   ├── replay_dataset.py # 自己対戦 / 公開リプレイからのデータセット作成
 │   │   ├── models.py         # TeamPreviewNet, BattlePolicyValueNet
 │   │   ├── trainer.py        # OfflineRLTrainer（BC / AWAC）, PFSPTrainer
-│   │   └── nn_agent.py       # NeuralBattleAgent（方策 + 1 手読み再ランク）
+│   │   └── nn_agent.py       # NeuralBattleAgent（方策 + 2-ply Tactical 探索で再ランク）
 │   ├── advisor/
 │   │   └── ranked_advisor.py # RankedMatchAdvisor（選出・行動推奨）        [Phase 4]
 │   └── league/             # ハイブリッド汎用構築探索                     [Phase 5]
@@ -200,17 +201,40 @@ Colab CPU・ローカル Mac ともに約 5〜10 倍速くなります（目安�
 ノートブック 02 / 04 では `config.num_workers = max(2, os.cpu_count() or 2)` とし、2 コアの Colab CPU でも
 2 本のワーカーで並列に対戦させます。
 
+### 2-ply 戦術探索エージェント（`TacticalSearchAgent`）
+
+`poke_md.agents.TacticalSearchAgent` は 1-ply の `ExpectimaxAgent` を置き換える既定の対戦 AI です
+（`NeuralBattleAgent(use_tactical=True)` / `UniversalTeamOptimizer` / `SPOptimizer` の既定）。
+
+- **2-ply 同時手番ゲーム行列**: 自分の全合法手（メガ・積み・回復・変化技・とんぼ返り・交代）× 相手の有力行動
+  （上位攻撃・回復/積み・最適な交代先）を 2 ターン先まで評価し、期待値 72% + 最悪値 28% でブレンド
+- **相手ステータスの厳密な Lv50 推定**: meta_sets の SP・性格から Champions の Lv50 式で実数値を計算
+  （例: ようきガブリアスの S を約 138 ではなく 169 と推定）
+- **メカニクス**: 天候（晴れ/雨/砂/雪）・フィールド（グラス/エレキ/サイコ/ミスト）・壁・おいかぜ・トリックルーム、
+  マルチスケイル / てんねん / ばけのかわ / もふもふ等の特性、反動・吸収、グラススライダーの先制化、
+  サイコフィールドの先制技無効、ふいうち失敗、であいがしら（場に出た 1 ターン目のみ）、
+  倒されそうな場合の「捨て出し（無償交代）」価値
+- **6→3 同時選出**: 全 20 通りの 3 体 × 先発 3 通りを、相手 6 体への同時カバー率・相性補完・先発性能で採点（メガ 2 体選出は回避）
+- **ライブ Showdown ベンチマーク（24 構築）**: 対 `ExpectimaxAgent` 66.7%（非ミラー）/ 63.3%（ミラー）、
+  対 `HeuristicAgent` 74.0%（非ミラー）/ 68.8%（ミラー）、約 33 games/s
+
+```python
+from poke_md.agents import TacticalSearchAgent
+
+agent = TacticalSearchAgent(meta_sets=meta_sets)
+```
+
 ## Phase 3: 強化学習（`poke_md.rl`）
 
 `notebooks/03_colab_rl_training.ipynb` の流れです。
 
 1. **データ収集** — `collect_selfplay_dataset(bridge, teams, agent_factory, encoder, n_games, num_workers, seed, output_dir)` で
-   `HeuristicAgent` の自己対戦軌跡（選出サンプルとターンごとのサンプル）を JSONL に保存。
+   2-ply 教師 `TacticalSearchAgent` の自己対戦軌跡（選出サンプルとターンごとのサンプル）を JSONL に保存。
    任意で `download_public_replays(format_id, output_dir)` + `parse_public_replay_log(log_text, encoder)` により Showdown の公開リプレイも取り込み
 2. **オフライン学習** — `OfflineRLTrainer(preview_model, battle_model)` の `train_preview()` / `train_battle()` で
    `TeamPreviewNet`（6→3 選出）と `BattlePolicyValueNet`（方策 + 価値）を勝敗重み付き BC / AWAC で学習
 3. **PFSP** — `PFSPTrainer(...).run(iterations, games_per_iter, checkpoint_dir)` で Heuristic と過去チェックポイントを相手に自己対戦 RL
-4. **評価** — `NeuralBattleAgent(preview_model, battle_model, search_rerank=True)` を `evaluate_matchup` で Heuristic / Random と対戦
+4. **評価** — `NeuralBattleAgent(preview_model, battle_model, use_tactical=True, search_rerank=True)` を `evaluate_matchup` で Tactical / Expectimax / Heuristic / Random と対戦
 
 ```python
 from poke_md.rl.models import TeamPreviewNet, BattlePolicyValueNet
@@ -219,7 +243,7 @@ from poke_md.rl.nn_agent import NeuralBattleAgent
 agent = NeuralBattleAgent(
     preview_model=TeamPreviewNet.load("final/preview.pt", map_location="cpu"),
     battle_model=BattlePolicyValueNet.load("final/battle.pt", map_location="cpu"),
-    meta_sets=meta_sets, temperature=0.1, search_rerank=True,
+    meta_sets=meta_sets, temperature=0.1, use_tactical=True, search_rerank=True,
 )
 ```
 

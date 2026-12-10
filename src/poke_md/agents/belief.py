@@ -48,7 +48,7 @@ _RAW_MOVES: list[tuple[str, str, str, int, float, int, str]] = [
     ("Flip Turn", "Water", "Physical", 60, 1.0, 0, "pivot"),
     ("Chilling Water", "Water", "Special", 50, 1.0, 0, ""),
     # Grass
-    ("Grassy Glide", "Grass", "Physical", 55, 1.0, 1, ""),
+    ("Grassy Glide", "Grass", "Physical", 55, 1.0, 0, ""),  # +1 only in Grassy Terrain (grounded)
     ("Wood Hammer", "Grass", "Physical", 120, 1.0, 0, ""),
     ("Energy Ball", "Grass", "Special", 90, 1.0, 0, ""),
     ("Giga Drain", "Grass", "Special", 75, 1.0, 0, ""),
