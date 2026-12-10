@@ -6,6 +6,7 @@ import itertools
 from typing import TYPE_CHECKING, Optional, Sequence
 
 from poke_md.agents.belief import OpponentBeliefTracker, lookup_move_info
+from poke_md.mechanics.champions_dex import get_champions_dex
 from poke_md.mechanics.type_chart import TYPES, type_effectiveness
 from poke_md.showdown.protocol import (
     BattleState,
@@ -126,6 +127,9 @@ BATTLE_OBS_DIM = 33 + 35 + 32 + 40 + 24 + 18  # 182
 
 
 def _is_mega_stone(item: str) -> bool:
+    dex = get_champions_dex()
+    if dex.loaded:
+        return dex.is_mega_stone(item)
     low = item.strip().lower()
     if not low or low == "eviolite":
         return False

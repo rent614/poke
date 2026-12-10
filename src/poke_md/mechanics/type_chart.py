@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Dict, Optional, Sequence
 
 TYPES: tuple[str, ...] = (
@@ -53,28 +54,33 @@ TYPE_CHART: Dict[str, Dict[str, float]] = {
 
 _TYPE_LOOKUP = {t.lower(): t for t in TYPES}
 
-# ability (normalized) -> move types it makes the holder immune to
+# ability ID (Showdown style, e.g. "flashfire") -> move types it makes the holder immune to
 _IMMUNITY_ABILITIES: Dict[str, tuple[str, ...]] = {
     "levitate": ("Ground",),
-    "earth eater": ("Ground",),
-    "flash fire": ("Fire",),
-    "well-baked body": ("Fire",),
-    "water absorb": ("Water",),
-    "storm drain": ("Water",),
-    "dry skin": ("Water",),
-    "volt absorb": ("Electric",),
-    "lightning rod": ("Electric",),
-    "motor drive": ("Electric",),
-    "sap sipper": ("Grass",),
+    "eelevate": ("Ground",),  # Champions: Mega Eelektross, ungrounded like Levitate
+    "eartheater": ("Ground",),
+    "flashfire": ("Fire",),
+    "wellbakedbody": ("Fire",),
+    "waterabsorb": ("Water",),
+    "stormdrain": ("Water",),
+    "dryskin": ("Water",),
+    "voltabsorb": ("Electric",),
+    "lightningrod": ("Electric",),
+    "motordrive": ("Electric",),
+    "sapsipper": ("Grass",),
 }
 
-# ability (normalized) -> {move type: damage multiplier}
+# ability ID -> {move type: damage multiplier}
 _DAMAGE_MOD_ABILITIES: Dict[str, Dict[str, float]] = {
-    "thick fat": {"Fire": 0.5, "Ice": 0.5},
+    "thickfat": {"Fire": 0.5, "Ice": 0.5},
     "heatproof": {"Fire": 0.5},
-    "purifying salt": {"Ghost": 0.5},
-    "dry skin": {"Fire": 1.25},
+    "purifyingsalt": {"Ghost": 0.5},
+    "dryskin": {"Fire": 1.25},
 }
+
+# Attacker abilities that let Normal / Fighting moves hit Ghost types
+_GHOST_BYPASS_ABILITIES = frozenset({"scrappy", "mindseye"})
+_ID_RE = re.compile(r"[^a-z0-9]+")
 
 
 def normalize_type(type_name: str) -> str:
@@ -86,27 +92,35 @@ def normalize_type(type_name: str) -> str:
 
 
 def _normalize_ability(ability: Optional[str]) -> str:
+    """Showdown ID form: "Flash Fire", "flash_fire" and "flashfire" all map to "flashfire"."""
     if not ability:
         return ""
-    return " ".join(str(ability).replace("_", " ").split()).lower()
+    return _ID_RE.sub("", str(ability).lower())
 
 
 def type_effectiveness(
     move_type: str,
     defender_types: Sequence[str],
     defender_ability: Optional[str] = None,
+    attacker_ability: Optional[str] = None,
 ) -> float:
     """Effective damage multiplier of ``move_type`` against a defender.
 
     Includes common defensive abilities: type immunities (Levitate, Flash Fire,
     Water Absorb, ...), damage modifiers (Thick Fat, Heatproof, Purifying Salt,
     Dry Skin's Fire weakness) and Wonder Guard (only super-effective hits land).
+    ``attacker_ability`` Scrappy / Mind's Eye lets Normal and Fighting moves hit Ghost.
     """
     atk = normalize_type(move_type)
     if isinstance(defender_types, str):
         defender_types = [defender_types]
     multiplier = 1.0
     seen: set[str] = set()
+    ghost_bypass = (
+        attacker_ability is not None
+        and atk in ("Normal", "Fighting")
+        and _normalize_ability(attacker_ability) in _GHOST_BYPASS_ABILITIES
+    )
     for dtype in defender_types:
         if not dtype:
             continue
@@ -114,6 +128,8 @@ def type_effectiveness(
         if dfn in seen:
             continue
         seen.add(dfn)
+        if ghost_bypass and dfn == "Ghost":
+            continue
         multiplier *= TYPE_CHART[atk][dfn]
 
     ability = _normalize_ability(defender_ability)
@@ -121,7 +137,7 @@ def type_effectiveness(
         return multiplier
     if atk in _IMMUNITY_ABILITIES.get(ability, ()):
         return 0.0
-    if ability == "wonder guard" and multiplier <= 1.0:
+    if ability == "wonderguard" and multiplier <= 1.0:
         return 0.0
     multiplier *= _DAMAGE_MOD_ABILITIES.get(ability, {}).get(atk, 1.0)
     return multiplier

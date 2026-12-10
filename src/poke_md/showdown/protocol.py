@@ -363,11 +363,17 @@ class BattleState:
         elif tag == "detailschange" and len(parts) >= 4:
             side, mon, _ = self._resolve_pokemon(parts[2], parts[3])
             if "-Mega" in mon.species:
+                if not mon.is_mega:
+                    # The pre-Mega ability (e.g. Intimidate) is gone; Showdown sends
+                    # `detailschange` before `-mega` and any post-Mega `-ability`.
+                    mon.revealed_ability = None
                 mon.is_mega = True
                 side.mega_used = True
 
         elif tag == "-mega" and len(parts) >= 4:
             side, mon, _ = self._resolve_pokemon(parts[2])
+            if not mon.is_mega:
+                mon.revealed_ability = None
             mon.is_mega = True
             side.mega_used = True
             if len(parts) >= 5 and parts[4]:
